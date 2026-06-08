@@ -1,0 +1,2203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halal Wealth Literacy Navigator</title>
+<meta name="description" content="Shariah-compliant financial confidence, planning, and decision support. An educational financial literacy tool by The Balanced Middle Path Academy, LLC.">
+
+<!--
+  Distinctive display + body fonts loaded from Google Fonts.
+  These degrade gracefully to elegant system serif/sans if opened offline,
+  so the app remains fully usable as a single self-contained file.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================================
+   HALAL WEALTH LITERACY NAVIGATOR
+   The Balanced Middle Path Academy, LLC
+   ---------------------------------------------------------------------
+   Single self-contained file. CSS + JavaScript are embedded.
+   Edit brand colours/fonts in section 1 (DESIGN TOKENS).
+   ===================================================================== */
+
+/* ---------- 1. DESIGN TOKENS (edit brand here) ---------- */
+:root{
+  --emerald-900:#062e22; --emerald-800:#0a3d2e; --emerald-700:#0f4d3a;
+  --emerald-600:#166a4f; --emerald-500:#1f8a66; --emerald-100:#e3efe9;
+  --gold-600:#9a7726; --gold-500:#b08d3f; --gold-400:#c9a85a; --gold-200:#ecdcb4;
+  --navy:#1e3a5f; --navy-soft:#2c4a73;
+  --cream:#f7f2e9; --cream-deep:#efe7d6; --paper:#fffdf8; --white:#ffffff;
+  --charcoal:#23272a; --ink:#1a1d1f; --muted:#5f6b66; --line:#e4ddcd;
+  --ok:#2e7d52; --ok-bg:#e6f3ec; --warn:#b5851a; --warn-bg:#fbf2da;
+  --high:#c2691f; --high-bg:#fbe9d8; --crit:#b13a2f; --crit-bg:#f8e3df;
+  --radius:16px; --radius-sm:10px;
+  --shadow-sm:0 1px 2px rgba(6,46,34,.06), 0 2px 8px rgba(6,46,34,.05);
+  --shadow-md:0 6px 22px rgba(6,46,34,.10);
+  --shadow-lg:0 18px 48px rgba(6,46,34,.16);
+  --font-display:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --font-body:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+  --sidebar-w:30%;
+}
+
+/* ---------- 2. BASE + LAYOUT ---------- */
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;font-family:var(--font-body);color:var(--charcoal);background-color:var(--cream);
+  background-image:url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230f4d3a' stroke-opacity='0.04' stroke-width='1'%3E%3Cpath d='M60 8 L74 34 L102 34 L82 54 L92 82 L60 66 L28 82 L38 54 L18 34 L46 34 Z'/%3E%3Ccircle cx='60' cy='52' r='30'/%3E%3Crect x='30' y='22' width='60' height='60' transform='rotate(45 60 52)'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment:fixed;line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;line-height:1.15;color:var(--emerald-800);margin:0 0 .4em;}
+h2{font-size:1.85rem;letter-spacing:-.01em;} h3{font-size:1.25rem;} h4{font-size:1.02rem;color:var(--emerald-700);}
+p{margin:0 0 1em;} a{color:var(--emerald-600);} small{font-size:.82rem;}
+.app-shell{max-width:1280px;margin:0 auto;padding:0 18px 60px;}
+.layout{display:grid;grid-template-columns:var(--sidebar-w) 1fr;gap:26px;align-items:start;}
+
+/* ---------- 3. HEADER ---------- */
+.masthead{position:relative;overflow:hidden;
+  background:radial-gradient(120% 140% at 85% -20%, rgba(176,141,63,.30), transparent 55%),linear-gradient(135deg,var(--emerald-800),var(--emerald-700) 55%,var(--emerald-600));
+  color:#f4efe2;border-radius:0 0 26px 26px;padding:34px clamp(20px,4vw,52px) 38px;margin-bottom:26px;box-shadow:var(--shadow-md);}
+.masthead::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23c9a85a' stroke-opacity='0.10' stroke-width='1.2'%3E%3Cpath d='M80 6 L100 46 L144 46 L112 76 L126 120 L80 96 L34 120 L48 76 L16 46 L60 46 Z'/%3E%3Ccircle cx='80' cy='70' r='44'/%3E%3C/g%3E%3C/svg%3E");background-size:200px;}
+.masthead-inner{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:18px;}
+.brand-mark{display:flex;align-items:center;gap:16px;}
+.brand-seal{width:60px;height:60px;flex:none;border-radius:14px;background:linear-gradient(160deg,var(--gold-400),var(--gold-600));
+  display:grid;place-items:center;color:var(--emerald-900);font-family:var(--font-display);font-weight:700;font-size:1.7rem;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),var(--shadow-sm);}
+.masthead h1{color:#fbf7ec;font-size:clamp(1.6rem,3.2vw,2.5rem);margin:0;letter-spacing:-.015em;}
+.masthead .tagline{color:#e7dcc0;font-size:.98rem;margin:.25rem 0 0;max-width:46ch;}
+.bismillah{font-family:var(--font-display);font-style:italic;color:var(--gold-200);font-size:1rem;text-align:right;opacity:.92;}
+.bismillah small{display:block;font-style:normal;color:#cfc19b;letter-spacing:.03em;}
+
+/* ---------- 4. COMPONENTS ---------- */
+.nav-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm);position:sticky;top:16px;}
+.nav-panel h4{margin:2px 6px 12px;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-600);}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;}
+.nav-btn{width:100%;text-align:left;border:none;background:transparent;cursor:pointer;font-family:var(--font-body);font-size:.95rem;color:var(--charcoal);
+  padding:10px 12px;border-radius:10px;display:flex;align-items:center;gap:11px;transition:background .18s,color .18s;font-weight:500;}
+.nav-btn .ic{font-size:1.05rem;width:1.4em;text-align:center;color:var(--emerald-600);transition:color .18s;}
+.nav-btn:hover{background:var(--emerald-100);}
+.nav-btn.active{background:linear-gradient(100deg,var(--emerald-700),var(--emerald-600));color:#fff;box-shadow:var(--shadow-sm);}
+.nav-btn.active .ic{color:var(--gold-400);}
+.nav-step{margin-left:auto;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums;}
+.nav-btn.active .nav-step{color:rgba(255,255,255,.7);}
+
+.section{display:none;animation:fade .35s ease;}
+.section.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.section-head{margin-bottom:18px;border-bottom:2px solid var(--line);padding-bottom:14px;}
+.section-head .eyebrow{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-600);font-weight:700;}
+.section-head p.lead{color:var(--muted);margin:.3rem 0 0;max-width:68ch;}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);margin-bottom:18px;}
+.card h3{display:flex;align-items:center;gap:9px;} .card h3 .ic{color:var(--gold-500);}
+
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;}
+.stat{position:relative;overflow:hidden;border-radius:var(--radius-sm);background:linear-gradient(180deg,var(--white),#fbf8f1);
+  border:1px solid var(--line);padding:16px 16px 14px;box-shadow:var(--shadow-sm);}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--emerald-600);}
+.stat .label{font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.02em;text-transform:uppercase;}
+.stat .value{font-family:var(--font-display);font-size:1.7rem;font-weight:600;color:var(--emerald-800);line-height:1.1;margin-top:4px;}
+.stat .sub{font-size:.8rem;color:var(--muted);margin-top:2px;}
+.stat.tone-ok::before{background:var(--ok);} .stat.tone-warn::before{background:var(--warn);}
+.stat.tone-high::before{background:var(--high);} .stat.tone-crit::before{background:var(--crit);}
+
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:3px 11px;border-radius:999px;letter-spacing:.02em;text-transform:uppercase;}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;}
+.badge.ok{color:var(--ok);background:var(--ok-bg);} .badge.warn{color:var(--warn);background:var(--warn-bg);}
+.badge.high{color:var(--high);background:var(--high-bg);} .badge.crit{color:var(--crit);background:var(--crit-bg);}
+.badge.info{color:var(--navy);background:#e8eef6;} .badge.review{color:var(--gold-600);background:var(--warn-bg);}
+
+.btn{font-family:var(--font-body);font-weight:600;font-size:.92rem;cursor:pointer;padding:11px 18px;border-radius:11px;border:1px solid transparent;
+  display:inline-flex;align-items:center;gap:8px;transition:transform .12s,box-shadow .18s,background .18s;}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:linear-gradient(100deg,var(--emerald-700),var(--emerald-600));color:#fff;box-shadow:var(--shadow-sm);}
+.btn-primary:hover{box-shadow:var(--shadow-md);}
+.btn-gold{background:linear-gradient(100deg,var(--gold-500),var(--gold-600));color:#3a2c08;}
+.btn-ghost{background:var(--white);border-color:var(--line);color:var(--emerald-700);}
+.btn-ghost:hover{background:var(--emerald-100);}
+.btn-danger{background:#fff;border-color:#e6c2bd;color:var(--crit);} .btn-danger:hover{background:var(--crit-bg);}
+.btn-link{background:none;border:none;color:var(--emerald-700);font-weight:700;text-decoration:underline;cursor:pointer;font-size:inherit;font-family:inherit;}
+.btn-link:hover{color:var(--emerald-800);}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:.86rem;font-weight:600;color:var(--charcoal);margin-bottom:5px;}
+.field .hint{font-weight:400;color:var(--muted);font-size:.8rem;}
+.field input[type=number],.field input[type=text],.field select,.field textarea{width:100%;font-family:var(--font-body);font-size:.95rem;color:var(--ink);
+  padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--white);transition:border .18s,box-shadow .18s;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--emerald-500);box-shadow:0 0 0 3px rgba(31,138,102,.15);}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 18px;}
+fieldset{border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;margin:0 0 16px;}
+fieldset legend{font-family:var(--font-display);font-weight:600;color:var(--emerald-700);padding:0 8px;font-size:1rem;}
+
+.check-row{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--white);cursor:pointer;transition:background .15s,border .15s;}
+.check-row:hover{background:var(--emerald-100);}
+.check-row input{margin-top:3px;width:18px;height:18px;accent-color:var(--emerald-600);flex:none;}
+.check-row .ck-label{font-size:.92rem;} .check-row .ck-note{display:block;font-size:.78rem;color:var(--muted);}
+
+.meter-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.ring{position:relative;width:150px;height:150px;flex:none;}
+.ring svg{transform:rotate(-90deg);}
+.ring .track{fill:none;stroke:var(--cream-deep);stroke-width:13;}
+.ring .fill{fill:none;stroke:var(--emerald-600);stroke-width:13;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1),stroke .4s;}
+.ring .ring-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;}
+.ring .ring-num{font-family:var(--font-display);font-size:2.2rem;font-weight:600;color:var(--emerald-800);line-height:1;}
+.ring .ring-cap{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+
+.bar{margin-bottom:13px;}
+.bar .bar-top{display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:5px;} .bar .bar-top b{font-weight:600;}
+.bar .track{height:11px;background:var(--cream-deep);border-radius:999px;overflow:hidden;}
+.bar .track>span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--emerald-600),var(--emerald-500));transition:width .9s cubic-bezier(.4,0,.2,1);}
+.bar.tone-warn .track>span{background:linear-gradient(90deg,var(--warn),var(--gold-400));}
+.bar.tone-high .track>span{background:linear-gradient(90deg,var(--high),#e0944a);}
+.bar.tone-crit .track>span{background:linear-gradient(90deg,var(--crit),#d96355);}
+
+.risk-meter{height:16px;border-radius:999px;background:linear-gradient(90deg,#2e7d52,#b5851a 38%,#c2691f 66%,#b13a2f);position:relative;margin:18px 0 8px;box-shadow:inset 0 1px 3px rgba(0,0,0,.15);}
+.risk-meter .needle{position:absolute;top:-7px;width:4px;height:30px;background:var(--ink);border-radius:3px;transform:translateX(-50%);transition:left 1s cubic-bezier(.4,0,.2,1);box-shadow:0 0 0 3px rgba(255,255,255,.85);}
+.risk-scale{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);}
+
+.barchart{display:flex;align-items:flex-end;gap:10px;height:200px;padding:14px 6px 0;border-bottom:2px solid var(--line);}
+.barchart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;}
+.barchart .col .stack{width:70%;max-width:54px;border-radius:7px 7px 0 0;background:var(--emerald-600);transition:height .9s cubic-bezier(.4,0,.2,1);min-height:2px;position:relative;}
+.barchart .col .stack span{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:.72rem;font-weight:600;color:var(--emerald-800);white-space:nowrap;}
+.barchart .col .cap{font-size:.72rem;color:var(--muted);text-align:center;line-height:1.2;}
+.chart-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:.8rem;color:var(--muted);}
+.chart-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;}
+
+.callout{border-left:4px solid var(--emerald-600);background:var(--emerald-100);padding:13px 16px;border-radius:0 12px 12px 0;margin:14px 0;font-size:.92rem;}
+.callout.gold{border-color:var(--gold-500);background:var(--warn-bg);}
+.callout.navy{border-color:var(--navy);background:#e8eef6;}
+.callout.warn{border-color:var(--high);background:var(--high-bg);}
+.callout strong{color:var(--emerald-800);}
+.callout .ttl{display:block;font-family:var(--font-display);font-weight:600;margin-bottom:3px;}
+
+.disclaimer{font-size:.84rem;color:var(--muted);background:#fbf2da;border:1px dashed var(--gold-400);border-radius:12px;padding:13px 16px;margin:16px 0;}
+.disclaimer strong{color:var(--gold-600);}
+
+.term{border-bottom:1.5px dotted var(--gold-500);cursor:help;position:relative;color:var(--emerald-700);font-weight:600;}
+.term:focus{outline:2px solid var(--emerald-500);outline-offset:2px;border-radius:3px;}
+.term .tip{visibility:hidden;opacity:0;position:absolute;left:50%;bottom:135%;transform:translateX(-50%) translateY(6px);
+  width:250px;max-width:78vw;background:var(--emerald-900);color:#f1ead8;font-weight:400;font-size:.82rem;line-height:1.45;padding:10px 13px;border-radius:10px;z-index:50;box-shadow:var(--shadow-md);transition:opacity .2s,transform .2s;pointer-events:none;text-align:left;}
+.term .tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--emerald-900);}
+.term:hover .tip,.term:focus .tip{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0);}
+
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:8px;}
+.tbl th,.tbl td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);}
+.tbl th{background:var(--emerald-100);color:var(--emerald-800);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;}
+.tbl tbody tr:hover{background:#fbf8f1;}
+
+.result-box{background:linear-gradient(180deg,#fbf8f1,var(--white));border:1px solid var(--gold-200);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm);margin-top:8px;}
+.result-box h3{margin-top:0;} .result-box .muted-empty{color:var(--muted);font-style:italic;}
+
+.gloss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+.gloss-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:13px 15px;}
+.gloss-card b{color:var(--emerald-700);font-family:var(--font-display);}
+
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.edu-card{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--gold-500);border-radius:0 12px 12px 0;padding:14px 16px;}
+.edu-card h4{margin-bottom:5px;} .edu-card p{margin:0;font-size:.88rem;color:var(--muted);}
+
+.app-footer{text-align:center;margin-top:30px;padding:24px;color:var(--muted);font-size:.86rem;border-top:2px solid var(--line);}
+.app-footer b{color:var(--emerald-700);font-family:var(--font-display);} .app-footer .arabic{font-size:1.1rem;color:var(--gold-600);}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--emerald-800);color:#fff;padding:12px 22px;border-radius:999px;font-size:.9rem;font-weight:600;box-shadow:var(--shadow-lg);z-index:999;opacity:0;transition:opacity .3s,transform .3s;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.muted{color:var(--muted);} .center{text-align:center;} .mt0{margin-top:0;}
+hr.soft{border:none;border-top:1px solid var(--line);margin:18px 0;}
+.pill-list{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0;}
+.pill{background:var(--emerald-100);color:var(--emerald-800);font-size:.8rem;font-weight:600;padding:4px 11px;border-radius:999px;}
+
+/* ---------- 6. RESPONSIVE ---------- */
+.mobile-nav{display:none;}
+@media (max-width:880px){
+  .layout{grid-template-columns:1fr;}
+  .nav-panel.desktop{display:none;}
+  .mobile-nav{display:block;position:sticky;top:0;z-index:30;margin:-4px -18px 16px;padding:10px 14px;background:var(--cream);border-bottom:1px solid var(--line);}
+  .mobile-nav .scroller{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;}
+  .mobile-nav .scroller::-webkit-scrollbar{height:5px;}
+  .mobile-nav .scroller::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px;}
+  .m-tab{flex:none;white-space:nowrap;border:1px solid var(--line);background:var(--white);padding:8px 14px;border-radius:999px;font-size:.85rem;font-weight:600;color:var(--charcoal);cursor:pointer;}
+  .m-tab.active{background:var(--emerald-700);color:#fff;border-color:var(--emerald-700);}
+  .row-2{grid-template-columns:1fr;}
+}
+@media (max-width:520px){
+  body{font-size:15px;}
+  .masthead-inner{flex-direction:column;align-items:flex-start;}
+  .bismillah{text-align:left;}
+  h2{font-size:1.5rem;}
+  .btn{flex:1 1 auto;justify-content:center;}
+  .ring{width:128px;height:128px;}
+}
+
+/* ---------- 7. PRINT ---------- */
+@media print{
+  body{background:#fff;font-size:12px;color:#000;}
+  .masthead{background:#fff !important;color:#000;box-shadow:none;border-bottom:3px solid var(--emerald-700);border-radius:0;}
+  .masthead h1,.masthead .tagline{color:#000 !important;}
+  .masthead::after,.bismillah{display:none;}
+  .nav-panel,.mobile-nav,.btn,.btn-row,.no-print{display:none !important;}
+  .layout{grid-template-columns:1fr;}
+  .section{display:block !important;page-break-inside:avoid;margin-bottom:18px;}
+  .section.print-hide{display:none !important;}
+  .card,.stat,.result-box{box-shadow:none;border:1px solid #bbb;}
+  .term .tip{display:none;}
+  a{color:#000;text-decoration:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ MASTHEAD ============ -->
+<header class="masthead">
+  <div class="masthead-inner app-shell" style="padding-bottom:0;padding-top:0;">
+    <div class="brand-mark">
+      <div class="brand-seal" aria-hidden="true">ﷴ</div>
+      <div>
+        <h1>Halal Wealth Literacy Navigator</h1>
+        <p class="tagline">Shariah-compliant financial confidence, planning, and decision support.</p>
+      </div>
+    </div>
+    <div class="bismillah">بِسْمِ اللَّهِ<small>Begin with clarity &amp; intention</small></div>
+  </div>
+</header>
+
+<div class="app-shell">
+
+  <!-- ============ MOBILE NAV (horizontal scroll tabs) ============ -->
+  <nav class="mobile-nav" aria-label="Section navigation (mobile)">
+    <div class="scroller" id="mobileNav"></div>
+  </nav>
+
+  <div class="layout">
+
+    <!-- ============ SIDEBAR NAV (desktop) ============ -->
+    <aside>
+      <nav class="nav-panel desktop" aria-label="Section navigation">
+        <h4>Your Workshop</h4>
+        <ul class="nav-list" id="sideNav"></ul>
+      </nav>
+    </aside>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main id="main">
+
+    <!-- ===================================================== -->
+    <!-- SECTION: DASHBOARD                                     -->
+    <!-- ===================================================== -->
+    <section class="section active" id="dashboard" aria-labelledby="dashboard-h">
+      <div class="section-head">
+        <span class="eyebrow">Overview</span>
+        <h2 id="dashboard-h">Your Financial Clarity Dashboard</h2>
+        <p class="lead">A living snapshot of your Shariah-conscious financial life. Complete the sections on the left and these cards update automatically. <strong>Start where you are — progress is better than confusion.</strong></p>
+      </div>
+
+      <div class="card">
+        <div class="meter-wrap">
+          <div class="ring" id="confidenceRing">
+            <svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
+              <circle class="track" cx="75" cy="75" r="62"></circle>
+              <circle class="fill" id="confFill" cx="75" cy="75" r="62" stroke-dasharray="389.6" stroke-dashoffset="389.6"></circle>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-num" id="confNum">0</span>
+              <span class="ring-cap">Confidence</span>
+            </div>
+          </div>
+          <div style="flex:1;min-width:240px;">
+            <h3 class="mt0">Shariah Financial Confidence Score</h3>
+            <p class="muted" id="confNarrative">Complete the <b>Financial Faith Profile</b>, <b>Riba Risk Check</b>, and <b>Budget Planner</b> to build your score. Each step you finish increases the clarity of this snapshot.</p>
+            <div id="confBadge"><span class="badge info">Awaiting your input</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Key Indicators</h3>
+      <div class="dash-grid" id="dashGrid">
+        <!-- stat cards injected by JS -->
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h3><span class="ic">▦</span> Monthly Income Allocation</h3>
+        <p class="muted" style="margin-top:-4px;">Where your money goes each month, once you complete the Budget Planner.</p>
+        <div class="barchart" id="dashBudgetChart"><div class="col"><div class="cap muted">No budget yet</div></div></div>
+        <div class="chart-legend">
+          <span><i style="background:var(--emerald-600)"></i>Needs</span>
+          <span><i style="background:var(--gold-500)"></i>Debt</span>
+          <span><i style="background:var(--navy)"></i>Giving</span>
+          <span><i style="background:var(--emerald-500)"></i>Savings</span>
+          <span><i style="background:var(--cream-deep)"></i>Surplus</span>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="card">
+          <h3><span class="ic">◷</span> Progress</h3>
+          <div class="bar" id="barEmergency"><div class="bar-top"><span>Emergency Fund</span><b>0%</b></div><div class="track"><span></span></div></div>
+          <div class="bar" id="barDebt"><div class="bar-top"><span>Debt Reduction Focus</span><b>0%</b></div><div class="track"><span></span></div></div>
+          <div class="bar" id="barSavings"><div class="bar-top"><span>Savings Rate</span><b>0%</b></div><div class="track"><span></span></div></div>
+          <div class="bar" id="barHome"><div class="bar-top"><span>Homeownership Readiness</span><b>0%</b></div><div class="track"><span></span></div></div>
+        </div>
+        <div class="card">
+          <h3><span class="ic">✦</span> Next Best Step</h3>
+          <div id="dashNextStep">
+            <p class="muted">Your personalized next step will appear here as you complete sections. The app always points you to the single most useful action — not everything at once.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="go('profile')">Begin Profile →</button>
+            <button class="btn btn-ghost" onclick="go('action')">View Action Plan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="disclaimer" role="note">
+        <strong>Please note:</strong> This app is for educational financial literacy purposes only. It does not issue fatwas and does not replace qualified Islamic scholarship, licensed financial advice, legal advice, tax advice, or investment advice. Consult qualified scholars and professionals before making major decisions.
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION: FINANCIAL FAITH PROFILE                      -->
+    <!-- ===================================================== -->
+    <section class="section" id="profile" aria-labelledby="profile-h">
+      <div class="section-head">
+        <span class="eyebrow">Step 1</span>
+        <h2 id="profile-h">Financial Faith Profile</h2>
+        <p class="lead">A gentle intake to understand your situation. Nothing here is shared anywhere — it is saved only on this device. Answer what you can; you can always return.</p>
+      </div>
+
+      <div class="card">
+        <fieldset>
+          <legend>Household &amp; Income</legend>
+          <div class="form-grid">
+            <div class="field"><label for="p_income">Monthly income <span class="hint">(your currency)</span></label><input type="number" id="p_income" min="0" placeholder="e.g. 4000"></div>
+            <div class="field"><label for="p_household">Household size</label><input type="number" id="p_household" min="1" placeholder="e.g. 4"></div>
+            <div class="field"><label for="p_region">Country / region</label><input type="text" id="p_region" placeholder="e.g. Malaysia, USA, UAE"></div>
+            <div class="field"><label for="p_concern">Biggest current financial concern</label>
+              <select id="p_concern">
+                <option value="">Select…</option>
+                <option>Escaping interest-based debt</option>
+                <option>Living paycheck to paycheck</option>
+                <option>Buying a home without riba</option>
+                <option>Building savings / emergency fund</option>
+                <option>Learning halal investing</option>
+                <option>Starting a side income</option>
+                <option>Planning for retirement</option>
+                <option>Avoiding scams &amp; fraud</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Monthly Expenses</legend>
+          <div class="form-grid">
+            <div class="field"><label for="p_housing">Rent / mortgage</label><input type="number" id="p_housing" min="0" placeholder="0"></div>
+            <div class="field"><label for="p_food">Food</label><input type="number" id="p_food" min="0" placeholder="0"></div>
+            <div class="field"><label for="p_utils">Utilities</label><input type="number" id="p_utils" min="0" placeholder="0"></div>
+            <div class="field"><label for="p_transport">Transportation</label><input type="number" id="p_transport" min="0" placeholder="0"></div>
+            <div class="field"><label for="p_debtpay">Debt payments</label><input type="number" id="p_debtpay" min="0" placeholder="0"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Savings &amp; Safety Net</legend>
+          <div class="form-grid">
+            <div class="field"><label for="p_savings">Monthly savings</label><input type="number" id="p_savings" min="0" placeholder="0"></div>
+            <div class="field"><label for="p_emergency">Emergency fund (total saved)</label><input type="number" id="p_emergency" min="0" placeholder="0"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Debt &amp; Credit Snapshot</legend>
+          <div id="profileToggles" class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Assets You Hold</legend>
+          <div id="profileAssets" class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your Goals (check all that apply)</legend>
+          <div id="profileGoals" class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));"></div>
+        </fieldset>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="generateProfile()">✦ Generate My Profile Summary</button>
+          <button class="btn btn-ghost" onclick="saveData(true)">Save Progress</button>
+        </div>
+      </div>
+
+      <div class="result-box" id="profileResult">
+        <h3>Your Profile Summary</h3>
+        <p class="muted-empty">Fill in the fields above and select <b>Generate My Profile Summary</b> to see a warm, plain-language reading of your current position.</p>
+      </div>
+
+      <div class="disclaimer" role="note"><strong>Reminder:</strong> This app is an educational tool and does not replace qualified Islamic scholarship or licensed financial advice.</div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION: RIBA RISK CHECK                              -->
+    <!-- ===================================================== -->
+    <section class="section" id="riba" aria-labelledby="riba-h">
+      <div class="section-head">
+        <span class="eyebrow">Step 2</span>
+        <h2 id="riba-h">Riba Risk Check</h2>
+        <p class="lead">A self-assessment of your exposure to <span class="term" tabindex="0">riba<span class="tip"></span></span> and related concerns. This is awareness, not judgement — the goal is a calm, staged plan to reduce exposure with wisdom.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">⚖</span> Where might riba be present?</h3>
+        <p class="muted" style="margin-top:-4px;">Check anything that currently applies to you.</p>
+        <div id="ribaChecks"></div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="calculateRibaRisk()">Calculate My Riba Risk Score</button></div>
+      </div>
+
+      <div class="result-box" id="ribaResult">
+        <h3>Your Riba Risk Score</h3>
+        <div class="meter-wrap">
+          <div style="flex:1;min-width:260px;">
+            <div style="display:flex;align-items:baseline;gap:12px;">
+              <span class="ring-num" id="ribaScoreNum" style="font-size:3rem;">0</span>
+              <span id="ribaScoreBadge"><span class="badge ok">Awaiting input</span></span>
+            </div>
+            <div class="risk-meter"><div class="needle" id="ribaNeedle" style="left:0%;"></div></div>
+            <div class="risk-scale"><span>Low</span><span>Mild</span><span>Moderate</span><span>High</span><span>Critical</span></div>
+          </div>
+        </div>
+        <p id="ribaExplain" class="muted-empty">Complete the checklist above to see your score, an explanation, and a staged reduction plan.</p>
+        <div id="ribaPlan"></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">📖</span> Islamic Finance Glossary</h3>
+        <p class="muted" style="margin-top:-4px;">Hover or tap any underlined term anywhere in the app. Here is the full reference.</p>
+        <div class="gloss-grid" id="glossGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION: MONTHLY BUDGET PLANNER                       -->
+    <!-- ===================================================== -->
+    <section class="section" id="budget" aria-labelledby="budget-h">
+      <div class="section-head">
+        <span class="eyebrow">Step 3</span>
+        <h2 id="budget-h">Monthly Budget Planner</h2>
+        <p class="lead">Clarity is the first form of financial relief. Enter your real monthly numbers and watch your budget health take shape.</p>
+      </div>
+
+      <div class="row-2">
+        <div class="card">
+          <h3><span class="ic">＄</span> Income &amp; Expenses</h3>
+          <div class="field"><label for="b_income">Monthly income</label><input type="number" id="b_income" min="0" oninput="calculateBudget()" placeholder="0"></div>
+          <div class="form-grid" id="budgetInputs"></div>
+        </div>
+        <div class="card">
+          <h3><span class="ic">📊</span> Budget Health</h3>
+          <div class="meter-wrap">
+            <div class="ring" style="width:120px;height:120px;">
+              <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="track" cx="60" cy="60" r="50" stroke-width="11"></circle>
+                <circle class="fill" id="budgetFill" cx="60" cy="60" r="50" stroke-width="11" stroke-dasharray="314.2" stroke-dashoffset="314.2"></circle>
+              </svg>
+              <div class="ring-center"><span class="ring-num" id="budgetScoreNum" style="font-size:1.7rem;">0</span><span class="ring-cap">Health</span></div>
+            </div>
+            <div style="flex:1;min-width:160px;" id="budgetBadgeWrap"><span class="badge info">Enter numbers</span></div>
+          </div>
+          <hr class="soft">
+          <div id="budgetStats"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">▦</span> Spending Allocation</h3>
+        <div class="barchart" id="budgetChart"><div class="col"><div class="cap muted">Awaiting input</div></div></div>
+      </div>
+
+      <div class="card" id="budgetGuidance" style="display:none;">
+        <h3><span class="ic">🧭</span> Gentle Guidance</h3>
+        <div id="budgetGuidanceBody"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-gold" onclick="copyBudgetSummary()">⧉ Copy Budget Summary</button>
+        <button class="btn btn-ghost" onclick="saveData(true)">Save</button>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION: DEBT EXIT STRATEGY                           -->
+    <!-- ===================================================== -->
+    <section class="section" id="debt" aria-labelledby="debt-h">
+      <div class="section-head">
+        <span class="eyebrow">Step 4</span>
+        <h2 id="debt-h">Debt Exit Strategy</h2>
+        <p class="lead">Compare two honest paths out of debt: <b>smallest balance first</b> (momentum) and <b>highest cost first</b> (efficiency). Because interest-bearing debt carries <span class="term" tabindex="0">riba<span class="tip"></span></span>, the app treats it as something to exit with urgency <em>and</em> wisdom.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🗂</span> List Your Debts <span class="muted" style="font-weight:400;font-size:.85rem;">(up to 6)</span></h3>
+        <div id="debtRows"></div>
+        <div class="field" style="max-width:260px;margin-top:6px;"><label for="d_extra">Extra you can put toward debt monthly</label><input type="number" id="d_extra" min="0" placeholder="e.g. 200" oninput="calculateDebt()"></div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="calculateDebt()">Build My Debt Exit Plan</button></div>
+      </div>
+
+      <div id="debtResultWrap" style="display:none;">
+        <div class="row-2">
+          <div class="card"><h3><span class="ic">①</span> Smallest Balance First</h3><p class="muted" style="margin-top:-6px;">Builds motivation through quick wins.</p><div id="debtSnowball"></div></div>
+          <div class="card"><h3><span class="ic">②</span> Highest Cost First</h3><p class="muted" style="margin-top:-6px;">Removes the most harmful (riba-bearing) debt soonest.</p><div id="debtAvalanche"></div></div>
+        </div>
+
+        <div class="card">
+          <h3><span class="ic">🩹</span> "Stop the Bleeding" Checklist</h3>
+          <div id="debtStopList"></div>
+        </div>
+
+        <div class="card">
+          <h3><span class="ic">☎</span> Creditor Hardship Call Script</h3>
+          <p class="muted" style="margin-top:-4px;">A respectful script for requesting hardship terms, a reduced payoff, or non-interest settlement.</p>
+          <div class="result-box" id="creditorScript"></div>
+          <div class="btn-row"><button class="btn btn-gold" onclick="copyText('creditorScript','Call script copied')">⧉ Copy Script</button></div>
+        </div>
+
+        <div class="callout warn"><span class="ttl">Important caution</span>Do not stop required payments without understanding the legal and financial consequences. Speak with the creditor and, where relevant, a qualified advisor before changing any agreement.</div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION: ZAKAT & SADAQAH AWARENESS                    -->
+    <!-- ===================================================== -->
+    <section class="section" id="zakat" aria-labelledby="zakat-h">
+      <div class="section-head">
+        <span class="eyebrow">Step 5</span>
+        <h2 id="zakat-h">Zakat &amp; Sadaqah Awareness</h2>
+        <p class="lead">An <em>educational</em> estimate of your zakatable wealth — never a fatwa. Exact rulings on <span class="term" tabindex="0">zakat<span class="tip"></span></span>, <span class="term" tabindex="0">nisab<span class="tip"></span></span>, and asset categories require qualified scholarship.</p>
+      </div>
+
+      <div class="row-2">
+        <div class="card">
+          <h3><span class="ic">＄</span> Zakatable Assets</h3>
+          <div class="form-grid" id="zakatInputs"></div>
+          <fieldset style="margin-top:6px;">
+            <legend>Nisab Reference</legend>
+            <div class="field"><label for="z_nisabType">Use which standard?</label>
+              <select id="z_nisabType" onchange="calculateZakat()">
+                <option value="silver">Silver (≈ 595g) — lower threshold, more cautious</option>
+                <option value="gold">Gold (≈ 85g) — higher threshold</option>
+              </select>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label for="z_goldPrice">Gold price / gram <span class="hint">(local)</span></label><input type="number" id="z_goldPrice" min="0" value="75" oninput="calculateZakat()"></div>
+              <div class="field"><label for="z_silverPrice">Silver price / gram <span class="hint">(local)</span></label><input type="number" id="z_silverPrice" min="0" value="0.95" oninput="calculateZakat()"></div>
+            </div>
+            <p class="muted" style="font-size:.8rem;margin:0;">Prices change daily — update with today's local rate for a closer estimate.</p>
+          </fieldset>
+        </div>
+
+        <div class="card">
+          <h3><span class="ic">🌙</span> Your Estimate</h3>
+          <div id="zakatResult">
+            <p class="muted-empty">Enter your assets to see an estimated zakat figure.</p>
+          </div>
+          <div class="btn-row"><button class="btn btn-gold" onclick="copyZakatReminder()">⧉ Generate Zakat Reminder Summary</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">📖</span> Understanding Zakat &amp; Sadaqah</h3>
+        <div class="edu-grid">
+          <div class="edu-card"><h4>What is zakat?</h4><p>An obligatory annual purification of qualifying wealth — typically 2.5% of zakatable assets held above the nisab for a lunar year.</p></div>
+          <div class="edu-card"><h4>What is nisab?</h4><p>The minimum threshold of wealth at which zakat becomes due, referenced to a weight of gold or silver. Below it, zakat is not owed.</p></div>
+          <div class="edu-card"><h4>Zakat vs. sadaqah</h4><p>Zakat is obligatory and calculated; sadaqah is voluntary charity given freely, any time, in any amount.</p></div>
+          <div class="edu-card"><h4>Why zakat purifies wealth</h4><p>It reconnects wealth to community and gratitude, restraining greed and circulating provision to those in need.</p></div>
+          <div class="edu-card"><h4>How literacy supports worship</h4><p>Knowing your numbers makes fulfilling zakat accurate and timely — financial clarity becomes an act of devotion.</p></div>
+        </div>
+      </div>
+      <div class="disclaimer"><strong>Reminder:</strong> Zakat rulings vary by school and circumstance. Treat this as a starting estimate and confirm with a qualified scholar.</div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION: HALAL INVESTMENT READINESS                   -->
+    <!-- ===================================================== -->
+    <section class="section" id="invest" aria-labelledby="invest-h">
+      <div class="section-head">
+        <span class="eyebrow">Step 6</span>
+        <h2 id="invest-h">Halal Investment Readiness</h2>
+        <p class="lead">Before investing comes understanding. This readiness quiz is purely educational — it never recommends specific securities.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">✓</span> What do you understand so far?</h3>
+        <p class="muted" style="margin-top:-4px;">Check each concept you feel you genuinely understand.</p>
+        <div id="investChecks"></div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="calculateInvestmentReadiness()">Score My Readiness</button></div>
+      </div>
+
+      <div class="result-box" id="investResult">
+        <h3>Halal Investment Readiness</h3>
+        <div class="meter-wrap">
+          <div class="ring" style="width:120px;height:120px;">
+            <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="track" cx="60" cy="60" r="50" stroke-width="11"></circle>
+              <circle class="fill" id="investFill" cx="60" cy="60" r="50" stroke-width="11" stroke-dasharray="314.2" stroke-dashoffset="314.2"></circle>
+            </svg>
+            <div class="ring-center"><span class="ring-num" id="investScoreNum" style="font-size:1.7rem;">0</span><span class="ring-cap">Ready</span></div>
+          </div>
+          <div style="flex:1;min-width:200px;">
+            <div id="investBadge"><span class="badge info">Take the quiz</span></div>
+            <p class="muted" id="investNarrative" style="margin-top:8px;">Your readiness label and next steps appear here.</p>
+          </div>
+        </div>
+        <div id="investNext"></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🗺</span> Asset Education Map</h3>
+        <p class="muted" style="margin-top:-4px;">Broad categories Muslims commonly study — shown for learning, not as advice. Bars reflect typical relative <em>risk/complexity</em> to understand, not returns.</p>
+        <div class="barchart" id="investChart"></div>
+        <div class="callout gold"><span class="ttl">Screen before investing</span>No equity, fund, or product is automatically halal. Each requires proper <span class="term" tabindex="0">Shariah<span class="tip"></span></span> screening and, ideally, scholarly review.</div>
+      </div>
+      <div class="disclaimer"><strong>Educational only:</strong> Nothing here is investment advice. Avoid guarantees of profit; consult licensed and Shariah-qualified professionals.</div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION: INTEREST-FREE HOMEOWNERSHIP                  -->
+    <!-- ===================================================== -->
+    <section class="section" id="home" aria-labelledby="home-h">
+      <div class="section-head">
+        <span class="eyebrow">Step 7</span>
+        <h2 id="home-h">Interest-Free Homeownership</h2>
+        <p class="lead">Homeownership can stabilize families without surrendering to debt culture. Model a savings-first path and a cooperative-accelerated path side by side.</p>
+      </div>
+
+      <div class="row-2">
+        <div class="card">
+          <h3><span class="ic">🏠</span> Your Numbers</h3>
+          <div class="field"><label for="h_price">Target home price</label><input type="number" id="h_price" min="0" placeholder="e.g. 300000"></div>
+          <div class="field"><label for="h_savings">Current savings toward home</label><input type="number" id="h_savings" min="0" placeholder="0"></div>
+          <div class="field"><label for="h_monthly">Monthly contribution ability</label><input type="number" id="h_monthly" min="0" placeholder="e.g. 1200"></div>
+          <div class="field"><label for="h_rent">Current monthly rent</label><input type="number" id="h_rent" min="0" placeholder="e.g. 1000"></div>
+          <div class="field"><label for="h_timeline">Desired timeline <span class="hint">(months)</span></label><input type="number" id="h_timeline" min="1" placeholder="e.g. 60"></div>
+          <div class="field"><label for="h_members">Cooperative participants <span class="hint">(incl. you, 1 = none)</span></label><input type="number" id="h_members" min="1" value="1"></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calculateHome()">Calculate Readiness</button></div>
+        </div>
+        <div class="card">
+          <h3><span class="ic">🎯</span> Homeownership Readiness</h3>
+          <div class="meter-wrap">
+            <div class="ring" style="width:120px;height:120px;">
+              <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="track" cx="60" cy="60" r="50" stroke-width="11"></circle>
+                <circle class="fill" id="homeFill" cx="60" cy="60" r="50" stroke-width="11" stroke-dasharray="314.2" stroke-dashoffset="314.2"></circle>
+              </svg>
+              <div class="ring-center"><span class="ring-num" id="homeScoreNum" style="font-size:1.7rem;">0</span><span class="ring-cap">Ready</span></div>
+            </div>
+            <div style="flex:1;min-width:160px;" id="homeBadgeWrap"><span class="badge info">Enter numbers</span></div>
+          </div>
+          <hr class="soft">
+          <div id="homeStats"><p class="muted-empty">Your savings gap, timeline, and rent-during-wait appear here.</p></div>
+        </div>
+      </div>
+
+      <div class="card" id="homeCompareWrap" style="display:none;">
+        <h3><span class="ic">🛣</span> Three Pathways Compared</h3>
+        <table class="tbl">
+          <thead><tr><th>Pathway</th><th class="num">Time to home</th><th>Riba?</th><th>Note</th></tr></thead>
+          <tbody id="homeCompare"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">📖</span> Why This Matters</h3>
+        <div class="edu-grid">
+          <div class="edu-card"><h4>Stability for families</h4><p>A secure home reduces stress and creates a foundation for raising children and building community.</p></div>
+          <div class="edu-card"><h4>Ownership vs. debt dependency</h4><p>True ownership builds equity you control; long interest-bearing debt can quietly transfer wealth away from you.</p></div>
+          <div class="edu-card"><h4>Interest-free savings path</h4><p>Disciplined saving toward a larger down payment — or full purchase — shrinks or removes the need for riba financing.</p></div>
+          <div class="edu-card"><h4>Co-op housing pool</h4><p>Members pool funds so each, in turn, can buy sooner than saving alone — governed transparently and interest-free.</p></div>
+          <div class="edu-card"><h4><span class="term" tabindex="0">Ijara<span class="tip"></span></span>-style lease-to-own</h4><p>A structure where you lease and gradually acquire ownership, designed to avoid interest. Requires careful contracts.</p></div>
+          <div class="edu-card"><h4>Due diligence first</h4><p>Verify titles, contracts, fees, and Shariah review with qualified legal and scholarly help before committing.</p></div>
+        </div>
+        <div class="callout warn"><span class="ttl">Legal documentation warning</span>Any homeownership or financing arrangement must be reviewed by qualified legal and Shariah professionals. This section is educational, not legal, tax, financial, or Shariah advice.</div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION: COOPERATIVE WEALTH BUILDER                   -->
+    <!-- ===================================================== -->
+    <section class="section" id="coop" aria-labelledby="coop-h">
+      <div class="section-head">
+        <span class="eyebrow">Step 8</span>
+        <h2 id="coop-h">Cooperative Wealth Builder</h2>
+        <p class="lead">A simulator for community pooling inspired by ROSCA-style models — members contribute monthly and take turns receiving the pool. Designed to be interest-free, transparent, and well-governed.</p>
+      </div>
+
+      <div class="row-2">
+        <div class="card">
+          <h3><span class="ic">👥</span> Pool Setup</h3>
+          <div class="field"><label for="c_members">Number of members</label><input type="number" id="c_members" min="2" value="10" oninput="calculateCoop()"></div>
+          <div class="field"><label for="c_contrib">Monthly contribution / member</label><input type="number" id="c_contrib" min="0" value="200" oninput="calculateCoop()"></div>
+          <div class="field"><label for="c_admin">Admin reserve <span class="hint">(% of each round)</span></label><input type="number" id="c_admin" min="0" max="20" value="2" oninput="calculateCoop()"></div>
+          <div class="field"><label for="c_emergency">Emergency reserve <span class="hint">(% of each round)</span></label><input type="number" id="c_emergency" min="0" max="20" value="3" oninput="calculateCoop()"></div>
+          <div class="field"><label for="c_order">Payout order</label>
+            <select id="c_order" onchange="calculateCoop()"><option value="scheduled">Scheduled (rotating)</option><option value="need">Need-based</option><option value="random">Random draw</option></select>
+          </div>
+        </div>
+        <div class="card">
+          <h3><span class="ic">💰</span> Pool Summary</h3>
+          <div id="coopSummary"><p class="muted-empty">Adjust the setup to see the monthly pool, payout size, and full cycle duration.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">📅</span> Month-by-Month Schedule</h3>
+        <div style="overflow-x:auto;"><table class="tbl" id="coopTable"><thead><tr><th>Month</th><th class="num">Collected</th><th class="num">Admin</th><th class="num">Emergency</th><th class="num">Net Payout</th><th>Recipient</th></tr></thead><tbody></tbody></table></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🛡</span> Governance Checklist</h3>
+        <p class="muted" style="margin-top:-4px;">A trustworthy pool is built on clear rules. Confirm each before launching.</p>
+        <div id="coopGovernance" class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));"></div>
+        <div class="callout"><span class="ttl">Confidence with honesty</span>A well-run cooperative can genuinely accelerate goals — but it is not guaranteed. Sound governance, written agreements, and trust among members are what make it work.</div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION: BUSINESS & SIDE INCOME PLANNER               -->
+    <!-- ===================================================== -->
+    <section class="section" id="business" aria-labelledby="business-h">
+      <div class="section-head">
+        <span class="eyebrow">Step 9</span>
+        <h2 id="business-h">Business &amp; Side Income Planner</h2>
+        <p class="lead">Halal earning is worship when intentions and methods are sound. Map a realistic side income that fits your skills, time, and ethics.</p>
+      </div>
+
+      <div class="row-2">
+        <div class="card">
+          <h3><span class="ic">🧰</span> Your Capacity</h3>
+          <div class="field"><label for="bi_skill">Primary skill area</label><input type="text" id="bi_skill" placeholder="e.g. teaching, design, finance"></div>
+          <div class="field"><label for="bi_hours">Hours available / week</label><input type="number" id="bi_hours" min="0" placeholder="e.g. 8"></div>
+          <div class="field"><label for="bi_budget">Startup budget</label><input type="number" id="bi_budget" min="0" placeholder="e.g. 200"></div>
+          <div class="field"><label for="bi_target">Desired monthly income</label><input type="number" id="bi_target" min="0" placeholder="e.g. 1000"></div>
+          <fieldset><legend>Comfort with…</legend><div id="bizComfort"></div></fieldset>
+          <div class="field"><label for="bi_ethics">Ethical restrictions / boundaries</label><input type="text" id="bi_ethics" placeholder="e.g. no music, no riba products"></div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calculateBusiness()">Suggest My Model</button></div>
+        </div>
+        <div class="card">
+          <h3><span class="ic">💡</span> Recommended Model</h3>
+          <div id="bizResult"><p class="muted-empty">Tell us your capacity and we'll suggest a fitting halal income model with a revenue breakdown.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🧮</span> Simple Revenue Calculator</h3>
+        <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));">
+          <div class="field"><label for="rev_price">Price per unit</label><input type="number" id="rev_price" min="0" value="7.99" oninput="calcRevenue()"></div>
+          <div class="field"><label for="rev_units">Units sold / month</label><input type="number" id="rev_units" min="0" value="125" oninput="calcRevenue()"></div>
+        </div>
+        <div class="result-box" id="revResult"></div>
+        <div class="pill-list" style="margin-top:10px;">
+          <span class="pill" onclick="setRev(7.99,125)" style="cursor:pointer">$7.99 × 125</span>
+          <span class="pill" onclick="setRev(29,35)" style="cursor:pointer">$29 × 35</span>
+          <span class="pill" onclick="setRev(67,15)" style="cursor:pointer">$67 × 15</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🗂</span> Halal Business Model Library</h3>
+        <div class="edu-grid" id="bizModels"></div>
+      </div>
+
+      <div class="btn-row"><button class="btn btn-gold" onclick="generateIncomePlan()">✦ Generate My 7-Day Income Action Plan</button></div>
+      <div class="result-box" id="incomePlanResult" style="display:none;"></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION: FRAUD & SCAM SHIELD                          -->
+    <!-- ===================================================== -->
+    <section class="section" id="fraud" aria-labelledby="fraud-h">
+      <div class="section-head">
+        <span class="eyebrow">Step 10</span>
+        <h2 id="fraud-h">Fraud &amp; Scam Shield</h2>
+        <p class="lead">Protect yourself and your family. Run any "opportunity" through this checker before sending a single payment.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🚩</span> Red-Flag Checker</h3>
+        <p class="muted" style="margin-top:-4px;">Check every statement that is true about the offer you're evaluating.</p>
+        <div id="fraudChecks"></div>
+        <div class="btn-row"><button class="btn btn-primary" onclick="calculateFraudRisk()">Assess This Opportunity</button></div>
+      </div>
+
+      <div class="result-box" id="fraudResult">
+        <h3>Scam Risk Assessment</h3>
+        <div class="meter-wrap">
+          <div style="flex:1;min-width:240px;">
+            <div style="display:flex;align-items:baseline;gap:12px;">
+              <span class="ring-num" id="fraudScoreNum" style="font-size:3rem;">0</span>
+              <span id="fraudBadge"><span class="badge ok">Awaiting input</span></span>
+            </div>
+            <div class="risk-meter"><div class="needle" id="fraudNeedle" style="left:0%;"></div></div>
+            <div class="risk-scale"><span>Green</span><span>Yellow</span><span>Orange</span><span>Red</span></div>
+          </div>
+        </div>
+        <p id="fraudExplain" class="muted-empty">Check the flags above to see your risk level and recommended action.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">🔍</span> "Pause Before Paying" Due-Diligence Questions</h3>
+        <div class="result-box" id="dueDiligence"></div>
+        <div class="btn-row"><button class="btn btn-gold" onclick="copyText('dueDiligence','Due-diligence questions copied')">⧉ Copy Due-Diligence Questions</button></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION: RETIREMENT WITHOUT RIBA                      -->
+    <!-- ===================================================== -->
+    <section class="section" id="retire" aria-labelledby="retire-h">
+      <div class="section-head">
+        <span class="eyebrow">Step 11</span>
+        <h2 id="retire-h">Retirement Without Riba</h2>
+        <p class="lead">A calm, educational look at later-life security through halal means. No promised returns — only a clear savings target and ethical pathways to study.</p>
+      </div>
+
+      <div class="row-2">
+        <div class="card">
+          <h3><span class="ic">⏳</span> Your Horizon</h3>
+          <div class="form-grid">
+            <div class="field"><label for="r_age">Current age</label><input type="number" id="r_age" min="16" max="90" placeholder="e.g. 38"></div>
+            <div class="field"><label for="r_retage">Desired retirement age</label><input type="number" id="r_retage" min="40" max="95" placeholder="e.g. 60"></div>
+            <div class="field"><label for="r_savings">Current retirement savings</label><input type="number" id="r_savings" min="0" placeholder="0"></div>
+            <div class="field"><label for="r_monthly">Monthly savings ability</label><input type="number" id="r_monthly" min="0" placeholder="e.g. 400"></div>
+            <div class="field"><label for="r_need">Expected monthly living need (retired)</label><input type="number" id="r_need" min="0" placeholder="e.g. 2500"></div>
+            <div class="field"><label for="r_years">Expected years in retirement</label><input type="number" id="r_years" min="1" value="20"></div>
+          </div>
+          <div class="btn-row"><button class="btn btn-primary" onclick="calculateRetirement()">Estimate My Path</button></div>
+        </div>
+        <div class="card">
+          <h3><span class="ic">🌅</span> Retirement Confidence</h3>
+          <div class="meter-wrap">
+            <div class="ring" style="width:120px;height:120px;">
+              <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="track" cx="60" cy="60" r="50" stroke-width="11"></circle>
+                <circle class="fill" id="retireFill" cx="60" cy="60" r="50" stroke-width="11" stroke-dasharray="314.2" stroke-dashoffset="314.2"></circle>
+              </svg>
+              <div class="ring-center"><span class="ring-num" id="retireScoreNum" style="font-size:1.7rem;">0</span><span class="ring-cap">Confidence</span></div>
+            </div>
+            <div style="flex:1;min-width:160px;" id="retireBadgeWrap"><span class="badge info">Enter numbers</span></div>
+          </div>
+          <hr class="soft">
+          <div id="retireStats"><p class="muted-empty">Your gap estimate and monthly target appear here.</p></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">📖</span> Riba-Free Retirement Pathways</h3>
+        <div class="edu-grid">
+          <div class="edu-card"><h4>Shariah-screened funds</h4><p>Diversified funds filtered to exclude prohibited sectors and excessive leverage. Screen and review carefully.</p></div>
+          <div class="edu-card"><h4>Halal real estate</h4><p>Owned property or ethical rental income, where lawful, can provide later-life stability.</p></div>
+          <div class="edu-card"><h4>Debt-free housing</h4><p>Owning your home outright dramatically lowers the income you need in retirement.</p></div>
+          <div class="edu-card"><h4>Business &amp; rental income</h4><p>A modest halal business or lawful rental can supplement later years.</p></div>
+          <div class="edu-card"><h4>Gold &amp; silver</h4><p>Studied as a store of value — held physically and ethically, not as speculation.</p></div>
+          <div class="edu-card"><h4><span class="term" tabindex="0">Takaful<span class="tip"></span></span> &amp; <span class="term" tabindex="0">waqf<span class="tip"></span></span></h4><p>Cooperative protection and endowment/legacy giving — sadaqah jariyah that benefits you in the next life.</p></div>
+        </div>
+        <ul id="retireChecklist" style="margin-top:6px;"></ul>
+      </div>
+      <div class="disclaimer"><strong>No guarantees:</strong> This is an educational estimate without assumed investment returns. Consult licensed and Shariah-qualified professionals for real planning.</div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION: ACTION PLAN                                  -->
+    <!-- ===================================================== -->
+    <section class="section" id="action" aria-labelledby="action-h">
+      <div class="section-head">
+        <span class="eyebrow">Step 12</span>
+        <h2 id="action-h">Your Personalized Action Plan</h2>
+        <p class="lead">This is not about perfection; it is about direction. The plan below is built from everything you've entered and always names the single most important first step.</p>
+      </div>
+
+      <div class="btn-row" style="margin-bottom:14px;">
+        <button class="btn btn-primary" onclick="generateActionPlan()">✦ Generate / Refresh My Action Plan</button>
+        <button class="btn btn-gold" onclick="copyText('actionPlanBody','Action plan copied')">⧉ Copy</button>
+        <button class="btn btn-ghost" onclick="saveData(true)">Save</button>
+        <button class="btn btn-ghost" onclick="window.print()">🖨 Print</button>
+      </div>
+
+      <div class="result-box" id="actionPlanBody">
+        <p class="muted-empty">Select <b>Generate My Action Plan</b> to assemble your today / week / 30-day / 90-day / 12-month roadmap.</p>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION: EXPORT CENTER                                -->
+    <!-- ===================================================== -->
+    <section class="section" id="export" aria-labelledby="export-h">
+      <div class="section-head">
+        <span class="eyebrow">Step 13</span>
+        <h2 id="export-h">Export Center</h2>
+        <p class="lead">Assemble a clean, professional report of everything — suitable for your own records, a coach, a class, or a workshop participant.</p>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">📋</span> Full Report</h3>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="buildReport()">Build Full Report</button>
+          <button class="btn btn-gold" onclick="copyText('reportBody','Full report copied')">⧉ Copy Full Report</button>
+          <button class="btn btn-ghost" onclick="window.print()">🖨 Print / Save as PDF</button>
+        </div>
+        <div class="result-box" id="reportBody" style="margin-top:14px;">
+          <p class="muted-empty">Select <b>Build Full Report</b> to compile every section's summary here.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="ic">💾</span> Saved Data</h3>
+        <p class="muted" style="margin-top:-4px;" id="lastSaved">Your entries are saved on this device only.</p>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="saveData(true)">💾 Save to This Device</button>
+          <button class="btn btn-ghost" onclick="loadData(true)">↺ Reload Saved</button>
+          <button class="btn btn-danger" onclick="clearSaved()">🗑 Clear Saved Data</button>
+          <button class="btn btn-danger" onclick="resetData()">⟲ Reset Entire App</button>
+        </div>
+      </div>
+      <div class="disclaimer"><strong>Privacy:</strong> All data stays in your browser's local storage on this device. Nothing is transmitted to any server.</div>
+    </section>
+
+    </main>
+  </div><!-- /layout -->
+
+  <footer class="app-footer">
+    <p class="arabic">وَفِي ذَٰلِكَ فَلْيَتَنَافَسِ الْمُتَنَافِسُونَ</p>
+    <p>Developed and compiled by <b>Zaid Adib Ansari</b>, The Balanced Middle Path Academy, LLC</p>
+    <p class="muted" style="font-size:.8rem;max-width:60ch;margin:8px auto 0;">An educational financial literacy tool. Not a fatwa, and not a substitute for qualified Islamic scholarship, licensed financial, legal, tax, or investment advice.</p>
+  </footer>
+</div><!-- /app-shell -->
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   HALAL WEALTH LITERACY NAVIGATOR — APPLICATION LOGIC
+   ---------------------------------------------------------------------
+   Organisation:
+     A. Config data (nav, glossary, checklists, categories)
+     B. Helpers (DOM, formatting, meters)
+     C. Init / navigation / tooltips / dynamic form builders
+     D. Calculation engines (one per tool; named per spec)
+     E. Dashboard, report, action plan
+     F. Persistence (saveData / loadData / resetData)
+   All calculations are documented inline so a non-technical owner can edit.
+   ===================================================================== */
+
+/* ---------- A. CONFIG DATA ---------- */
+var CUR = '$'; // default currency symbol; user can change in Export Center
+
+var NAV = [
+  {id:'dashboard', ic:'⌂', label:'Dashboard', step:''},
+  {id:'profile',   ic:'◔', label:'Financial Faith Profile', step:'1'},
+  {id:'riba',      ic:'⚖', label:'Riba Risk Check', step:'2'},
+  {id:'budget',    ic:'＄', label:'Monthly Budget', step:'3'},
+  {id:'debt',      ic:'🗂', label:'Debt Exit Strategy', step:'4'},
+  {id:'zakat',     ic:'🌙', label:'Zakat & Sadaqah', step:'5'},
+  {id:'invest',    ic:'📈', label:'Investment Readiness', step:'6'},
+  {id:'home',      ic:'🏠', label:'Interest-Free Home', step:'7'},
+  {id:'coop',      ic:'👥', label:'Cooperative Wealth', step:'8'},
+  {id:'business',  ic:'💼', label:'Side Income Planner', step:'9'},
+  {id:'fraud',     ic:'🛡', label:'Fraud & Scam Shield', step:'10'},
+  {id:'retire',    ic:'🌅', label:'Retirement', step:'11'},
+  {id:'action',    ic:'✦', label:'Action Plan', step:'12'},
+  {id:'export',    ic:'📤', label:'Export Center', step:'13'}
+];
+
+var GLOSSARY = {
+  'riba':'Riba — any predetermined increase (interest/usury) charged on a loan or debt. Prohibited in Islam.',
+  'gharar':'Gharar — excessive uncertainty, ambiguity, or deception in a contract, which invalidates it.',
+  'maysir':'Maysir — gambling or speculative gain based on chance rather than real value or effort.',
+  'qard hasan':'Qard Hasan — a benevolent, interest-free loan repaid only in the principal amount.',
+  'murabaha':'Murabaha — a cost-plus sale where the seller discloses cost and an agreed profit margin (no interest).',
+  'ijara':'Ijara — a lease/rental contract; in lease-to-own forms, ownership transfers over time without interest.',
+  'musharakah':'Musharakah — a partnership where parties share capital, profit, and loss by agreed ratios.',
+  'mudarabah':'Mudarabah — a profit-sharing partnership: one provides capital, the other expertise/labour.',
+  'takaful':'Takaful — cooperative, Shariah-compliant mutual protection (Islamic alternative to insurance).',
+  'zakat':'Zakat — obligatory annual purification of qualifying wealth, generally 2.5% above the nisab.',
+  'nisab':'Nisab — the minimum wealth threshold (referenced to gold or silver) at which zakat becomes due.',
+  'sadaqah':'Sadaqah — voluntary charity given freely at any time, in any amount.',
+  'waqf':'Waqf — an endowment dedicated to ongoing charitable benefit (a form of sadaqah jariyah).',
+  'shariah':'Shariah — Islamic law and ethical framework derived from Qur’an and Sunnah.'
+};
+
+var RIBA_ITEMS = [
+  {k:'ccBal',  pts:12, label:'I carry credit-card balances month to month', note:'Unpaid balances usually accrue interest.'},
+  {k:'ccInt',  pts:16, label:'I currently pay credit-card interest', note:'A recurring riba cost — high priority to stop.'},
+  {k:'mortg',  pts:18, label:'I have a conventional (interest) mortgage'},
+  {k:'car',    pts:12, label:'I have an interest-bearing car loan'},
+  {k:'student',pts:12, label:'I have an interest-bearing student loan'},
+  {k:'personal',pts:12,label:'I have an interest-bearing personal loan'},
+  {k:'payday', pts:18, label:'I have used a payday loan', note:'Often extreme interest — exit urgently.'},
+  {k:'bnpl',   pts:8,  label:'I use Buy-Now-Pay-Later regularly'},
+  {k:'savings',pts:8,  label:'I keep money in interest-bearing savings'},
+  {k:'bonds',  pts:10, label:'I hold conventional bonds'},
+  {k:'annuity',pts:8,  label:'I hold conventional annuities'},
+  {k:'margin', pts:14, label:'I trade on margin (borrowed money)'},
+  {k:'highint',pts:12, label:'I have other high-interest debt'}
+];
+
+var BUDGET_CATS = [
+  {k:'housing',label:'Housing (rent/mortgage)', group:'need'},
+  {k:'food',label:'Food', group:'need'},
+  {k:'utilities',label:'Utilities', group:'need'},
+  {k:'transport',label:'Transportation', group:'need'},
+  {k:'insurance',label:'Insurance / Takaful', group:'need'},
+  {k:'phone',label:'Phone / Internet', group:'need'},
+  {k:'family',label:'Children / Family support', group:'need'},
+  {k:'medical',label:'Medical', group:'need'},
+  {k:'education',label:'Education', group:'need'},
+  {k:'business',label:'Business expenses', group:'need'},
+  {k:'other',label:'Other expenses', group:'need'},
+  {k:'debt',label:'Debt payments', group:'debt'},
+  {k:'giving',label:'Giving / Sadaqah', group:'giving'},
+  {k:'savings',label:'Savings', group:'savings'}
+];
+
+var INVEST_Q = [
+  'The difference between investing and gambling (maysir)',
+  'Why conventional bonds are problematic (riba)',
+  'Why highly leveraged companies may be problematic',
+  'The basics of Shariah stock screening',
+  'What halal ETFs are',
+  'What sukuk (Islamic certificates) are',
+  'Fundamentals of real-estate investing',
+  'What direct business ownership involves',
+  'Holding gold / silver as a store of value',
+  'What takaful is and how it differs from insurance',
+  'My own risk tolerance',
+  'Why an emergency fund comes before investing',
+  'How to avoid hype, FOMO, and scams'
+];
+
+var INVEST_MAP = [
+  {label:'Cash reserve', v:15, color:'var(--emerald-500)'},
+  {label:'Gold / silver', v:35, color:'var(--gold-500)'},
+  {label:'Sukuk', v:45, color:'var(--navy)'},
+  {label:'Cooperative', v:40, color:'var(--emerald-600)'},
+  {label:'Shariah equities', v:60, color:'var(--emerald-700)'},
+  {label:'Real estate', v:70, color:'var(--gold-600)'},
+  {label:'Halal business', v:85, color:'var(--high)'}
+];
+
+var ZAKAT_CATS = [
+  {k:'cash',label:'Cash on hand'},
+  {k:'bank',label:'Bank balances'},
+  {k:'gold',label:'Gold (value)'},
+  {k:'silver',label:'Silver (value)'},
+  {k:'inventory',label:'Business inventory'},
+  {k:'receivables',label:'Receivables owed to you'},
+  {k:'stocks',label:'Stocks / investments'},
+  {k:'crypto',label:'Crypto (if applicable)'},
+  {k:'debtsDue',label:'Debts due immediately (subtract)'}
+];
+
+var COOP_GOV = ['Written agreement signed by all','Member identity verification','Clear, fixed payout order','Default / missed-payment policy',
+  'Dispute resolution process','Shariah review completed','Legal review completed','Treasurer with controls',
+  'Separate dedicated account','Transparent monthly reporting','No interest charged anywhere','No gambling / chance element','No hidden fees'];
+
+var BIZ_COMFORT = [
+  {k:'online',label:'Working online'},
+  {k:'teach',label:'Teaching / coaching'},
+  {k:'digital',label:'Selling digital products'},
+  {k:'service',label:'Offering services'}
+];
+
+var BIZ_MODELS = [
+  {n:'Digital guide / eBook', d:'Package your knowledge once; sell repeatedly. Low cost, scalable.', tags:['digital','online']},
+  {n:'Online course', d:'Structured lessons learners pay to access. Higher value per sale.', tags:['digital','teach','online']},
+  {n:'Coaching', d:'One-to-one or small-group guidance. High trust, premium pricing.', tags:['teach','service']},
+  {n:'Consulting', d:'Advise organisations using your expertise. Project-based income.', tags:['service']},
+  {n:'Local service', d:'Hands-on work in your community. Quick to start, time-bound.', tags:['service']},
+  {n:'Community workshop', d:'Live sessions teaching a skill. Builds audience and income.', tags:['teach']},
+  {n:'App / tool subscription', d:'Recurring revenue from a useful tool. Higher build effort.', tags:['digital','online']},
+  {n:'Real-estate education', d:'Teach ethical, interest-free property paths. Strong niche demand.', tags:['teach','digital']},
+  {n:'Financial-literacy class', d:'Halal money skills for families. Mission-aligned and needed.', tags:['teach','online']},
+  {n:'Halal business templates', d:'Sell ready-made documents and toolkits. Passive once built.', tags:['digital']}
+];
+
+var FRAUD_FLAGS = [
+  'Promises guaranteed returns', 'Pressure to act fast / "limited time"', 'Investment is unregistered / unlicensed',
+  'Built on crypto hype with no substance', 'Relies on a "secret strategy" they won\'t explain',
+  'Pays mainly through recruiting others (referral-only)', 'No written contract offered', 'No real business model behind it',
+  'No Shariah review or scholarly basis', 'No legal documentation', 'Promises passive income with "no risk"',
+  'Requests money sent quickly / unusual methods', 'Uses a scholar endorsement you can\'t verify', 'Shows testimonials you can\'t verify'
+];
+
+var DUE_DILIGENCE_Q = [
+  'Who exactly is running this, and can I verify their real identity and track record?',
+  'Is the entity registered and licensed with the relevant authority? Can I check the registry myself?',
+  'Where is the written contract, and may I have it reviewed independently before paying?',
+  'What is the actual business or asset generating the returns — in concrete, verifiable terms?',
+  'Has a qualified scholar reviewed this for riba, gharar, and maysir? Can I see that review?',
+  'What exactly can I lose, and under what circumstances? (Anything promising "no risk" is a warning.)',
+  'Why the urgency? Will a halal, sound opportunity still exist next week if I take time to verify?',
+  'Can I speak to long-term participants I find independently — not only references they hand me?'
+];
+
+var PROFILE_TOGGLES = [
+  {k:'creditCards',label:'I use interest-based credit cards'},
+  {k:'studentLoans',label:'I have student loans'},
+  {k:'carLoans',label:'I have car loans'},
+  {k:'mortgageDebt',label:'I have mortgage debt'}
+];
+var PROFILE_ASSETS = [
+  {k:'gold',label:'Gold'},{k:'silver',label:'Silver'},{k:'cash',label:'Cash'},{k:'crypto',label:'Crypto'},
+  {k:'stocks',label:'Stocks'},{k:'inventory',label:'Business inventory'},{k:'rental',label:'Rental property'}
+];
+var PROFILE_GOALS = [
+  {k:'homeownership',label:'Seeking homeownership'},
+  {k:'cooperative',label:'Interested in cooperative financing'},
+  {k:'sideBusiness',label:'Want to start a side business'},
+  {k:'debtExit',label:'Need a debt exit plan'},
+  {k:'investEducation',label:'Want halal investment education'}
+];
+
+/* live state cache for dashboard / report */
+var R = { riba:null, budget:null, zakat:null, invest:null, home:null, coop:null, biz:null, fraud:null, retire:null, profile:null };
+
+/* ---------- B. HELPERS ---------- */
+function $(id){return document.getElementById(id);}
+function num(id){var e=$(id);return e?(parseFloat(e.value)||0):0;}
+function val(id){var e=$(id);return e?e.value:'';}
+function chk(id){var e=$(id);return e?e.checked:false;}
+function money(n){if(!isFinite(n))return '—';return CUR+Math.round(n).toLocaleString();}
+function pct(n){return Math.round(n)+'%';}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n));}
+function esc(s){return (s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show');},2200);}
+
+function copyToClipboard(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast('Copied to clipboard');},fallback);}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied to clipboard');}catch(e){toast('Copy not supported — select manually');}document.body.removeChild(ta);}
+}
+function copyText(elId,msg){var e=$(elId);if(!e)return;copyToClipboard(e.innerText.trim());if(msg)toast(msg);}
+
+var TONES=['ok','warn','high','crit'];
+function toneGoodHigh(s){return s>=70?'ok':s>=45?'warn':s>=25?'high':'crit';}       // higher = better
+function toneBadHigh(s){return s<=20?'ok':s<=45?'warn':s<=70?'high':'crit';}         // higher = worse
+function toneColor(t){return {ok:'var(--ok)',warn:'var(--warn)',high:'var(--high)',crit:'var(--crit)'}[t];}
+
+function setRing(fillId,numId,score,tone){
+  var f=$(fillId);if(!f)return;
+  var r=parseFloat(f.getAttribute('r'));var c=2*Math.PI*r;
+  f.setAttribute('stroke-dasharray',c.toFixed(1));
+  f.style.strokeDashoffset=(c*(1-clamp(score,0,100)/100)).toFixed(1);
+  f.style.stroke=toneColor(tone);
+  if($(numId))$(numId).textContent=Math.round(score);
+}
+function setBar(barId,percent,tone){
+  var b=$(barId);if(!b)return;
+  b.className='bar'+(tone&&tone!=='ok'?' tone-'+tone:'');
+  b.querySelector('.track>span').style.width=clamp(percent,0,100)+'%';
+  b.querySelector('.bar-top b').textContent=Math.round(percent)+'%';
+}
+function checkRow(id,label,note){
+  return '<label class="check-row" for="'+id+'"><input type="checkbox" id="'+id+'"><span><span class="ck-label">'+label+'</span>'+(note?'<span class="ck-note">'+note+'</span>':'')+'</span></label>';
+}
+
+/* ---------- C. INIT / NAV / TOOLTIPS / BUILDERS ---------- */
+function buildNav(){
+  var side='',mob='';
+  NAV.forEach(function(n){
+    side+='<li><button class="nav-btn" data-id="'+n.id+'" onclick="go(\''+n.id+'\')"><span class="ic">'+n.ic+'</span>'+n.label+(n.step?'<span class="nav-step">'+n.step+'</span>':'')+'</button></li>';
+    mob+='<button class="m-tab" data-id="'+n.id+'" onclick="go(\''+n.id+'\')">'+n.label+'</button>';
+  });
+  $('sideNav').innerHTML=side;$('mobileNav').innerHTML=mob;
+}
+function go(id){
+  document.querySelectorAll('.section').forEach(function(s){s.classList.toggle('active',s.id===id);});
+  document.querySelectorAll('.nav-btn,.m-tab').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-id')===id);});
+  if(id==='dashboard')updateDashboard();
+  if(id==='action')generateActionPlan();
+  if(id==='export')buildReport();
+  window.scrollTo({top:0,behavior:'smooth'});
+  var act=document.querySelector('.m-tab.active');if(act&&act.scrollIntoView)act.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+
+/* Fill every .term tooltip from the glossary by matching its visible text */
+function wireTooltips(){
+  document.querySelectorAll('.term').forEach(function(t){
+    var tip=t.querySelector('.tip');if(!tip)return;
+    var key=t.textContent.replace(tip.textContent,'').trim().toLowerCase();
+    if(GLOSSARY[key])tip.textContent=GLOSSARY[key];
+    else{ // try partial match
+      for(var g in GLOSSARY){if(key.indexOf(g)===0){tip.textContent=GLOSSARY[g];break;}}
+    }
+  });
+}
+
+function buildForms(){
+  // Profile toggles / assets / goals
+  $('profileToggles').innerHTML=PROFILE_TOGGLES.map(function(t){return checkRow('pt_'+t.k,t.label);}).join('');
+  $('profileAssets').innerHTML=PROFILE_ASSETS.map(function(t){return checkRow('pa_'+t.k,t.label);}).join('');
+  $('profileGoals').innerHTML=PROFILE_GOALS.map(function(t){return checkRow('pg_'+t.k,t.label);}).join('');
+  // Riba checklist
+  $('ribaChecks').innerHTML=RIBA_ITEMS.map(function(it){return checkRow('rb_'+it.k,it.label,it.note);}).join('');
+  // Glossary grid
+  $('glossGrid').innerHTML=Object.keys(GLOSSARY).map(function(k){var v=GLOSSARY[k];var name=v.split('—')[0].trim();var def=v.split('—').slice(1).join('—').trim();return '<div class="gloss-card"><b>'+name+'</b><div class="muted" style="font-size:.85rem;margin-top:3px;">'+def+'</div></div>';}).join('');
+  // Budget inputs
+  $('budgetInputs').innerHTML=BUDGET_CATS.map(function(c){return '<div class="field"><label for="bx_'+c.k+'">'+c.label+'</label><input type="number" min="0" id="bx_'+c.k+'" oninput="calculateBudget()" placeholder="0"></div>';}).join('');
+  // Debt rows
+  var dr='';for(var i=0;i<6;i++){dr+=debtRowHTML(i);}$('debtRows').innerHTML=dr;
+  // Zakat inputs
+  $('zakatInputs').innerHTML=ZAKAT_CATS.map(function(c){return '<div class="field"><label for="zk_'+c.k+'">'+c.label+'</label><input type="number" min="0" id="zk_'+c.k+'" oninput="calculateZakat()" placeholder="0"></div>';}).join('');
+  // Invest checklist
+  $('investChecks').innerHTML=INVEST_Q.map(function(q,i){return checkRow('iv_'+i,'I understand: '+q);}).join('');
+  // Invest chart
+  $('investChart').innerHTML=INVEST_MAP.map(function(m){return '<div class="col"><div class="stack" style="background:'+m.color+';height:'+m.v+'%;"><span>'+m.v+'</span></div><div class="cap">'+m.label+'</div></div>';}).join('');
+  // Coop governance
+  $('coopGovernance').innerHTML=COOP_GOV.map(function(g,i){return checkRow('cg_'+i,g);}).join('');
+  // Business comfort
+  $('bizComfort').innerHTML=BIZ_COMFORT.map(function(c){return checkRow('bc_'+c.k,c.label);}).join('');
+  // Business model library
+  $('bizModels').innerHTML=BIZ_MODELS.map(function(m){return '<div class="edu-card"><h4>'+m.n+'</h4><p>'+m.d+'</p></div>';}).join('');
+  // Fraud flags
+  $('fraudChecks').innerHTML=FRAUD_FLAGS.map(function(f,i){return checkRow('fr_'+i,f);}).join('');
+  // Due diligence list
+  $('dueDiligence').innerHTML='<ol style="margin:0;padding-left:20px;">'+DUE_DILIGENCE_Q.map(function(q){return '<li style="margin-bottom:7px;">'+q+'</li>';}).join('')+'</ol>';
+  // Currency selector (injected into Export Saved Data card)
+  injectCurrency();
+}
+function debtRowHTML(i){
+  var types=['Credit card','Personal loan','Car loan','Student loan','Mortgage','Payday loan','Other'];
+  return '<fieldset><legend>Debt '+(i+1)+'</legend><div class="form-grid">'+
+    '<div class="field"><label>Name</label><input type="text" id="dt_name_'+i+'" placeholder="e.g. Visa card"></div>'+
+    '<div class="field"><label>Balance</label><input type="number" min="0" id="dt_bal_'+i+'" placeholder="0"></div>'+
+    '<div class="field"><label>Monthly payment</label><input type="number" min="0" id="dt_pay_'+i+'" placeholder="0"></div>'+
+    '<div class="field"><label>Interest rate % (if any)</label><input type="number" min="0" id="dt_rate_'+i+'" placeholder="0"></div>'+
+    '<div class="field"><label>Type</label><select id="dt_type_'+i+'">'+types.map(function(t){return '<option>'+t+'</option>';}).join('')+'</select></div>'+
+    '<div class="field"><label>Emotional burden (1–5)</label><input type="number" min="1" max="5" id="dt_burden_'+i+'" placeholder="3"></div>'+
+    '</div></fieldset>';
+}
+function injectCurrency(){
+  var card=document.querySelector('#export .card'); // first card (full report) — add small control above it
+  var wrap=document.createElement('div');
+  wrap.className='field';wrap.style.maxWidth='240px';
+  var opts=['$','RM','£','€','﷼','AED','₨','₹','Rp','₦','₺'].map(function(s){return '<option'+(s===CUR?' selected':'')+'>'+s+'</option>';}).join('');
+  wrap.innerHTML='<label for="curSel">Display currency symbol</label><select id="curSel" onchange="setCurrency(this.value)">'+opts+'</select>';
+  card.parentNode.insertBefore(wrap,card);
+}
+function setCurrency(s){CUR=s;recalcAll();toast('Currency set to '+s);}
+
+
+/* ============================================================
+   D. SMALL UI HELPERS FOR RESULTS
+   ============================================================ */
+function statCard(label,value,sub,tone){
+  return '<div class="stat'+(tone&&tone!=='ok'?' tone-'+tone:(tone==='ok'?' tone-ok':''))+'">'+
+    '<div class="label">'+label+'</div><div class="value">'+value+'</div>'+
+    (sub?'<div class="sub">'+sub+'</div>':'')+'</div>';
+}
+function callout(title,body,kind){
+  return '<div class="callout'+(kind?' '+kind:'')+'"><span class="ttl">'+title+'</span>'+body+'</div>';
+}
+function badge(text,tone){
+  var cls={ok:'ok',warn:'warn',high:'high',crit:'crit',info:'info'}[tone]||'info';
+  return '<span class="badge '+cls+'">'+text+'</span>';
+}
+/* render a CSS barchart into a container from [{label,value,color}] scaled to max */
+function renderBarChart(elId,bars){
+  var el=$(elId);if(!el)return;
+  var max=Math.max.apply(null,bars.map(function(b){return b.value;}).concat([1]));
+  el.innerHTML=bars.map(function(b){
+    var h=max>0?Math.max(2,Math.round(b.value/max*100)):2;
+    return '<div class="col"><div class="stack" style="height:'+h+'%;background:'+(b.color||'var(--emerald-600)')+';"><span>'+money(b.value)+'</span></div><div class="cap">'+b.label+'</div></div>';
+  }).join('');
+}
+
+/* ============================================================
+   E. SECTION 1 — FINANCIAL FAITH PROFILE
+   ============================================================ */
+function generateProfile(){
+  var income=num('p_income'), household=num('p_household')||1, region=val('p_region').trim();
+  var concern=val('p_concern');
+  var housing=num('p_housing'), food=num('p_food'), utils=num('p_utils'),
+      transport=num('p_transport'), debtpay=num('p_debtpay');
+  var savings=num('p_savings'), emergency=num('p_emergency');
+  var toggles=PROFILE_TOGGLES.filter(function(t){return chk('pt_'+t.k);}).map(function(t){return t.label;});
+  var assets=PROFILE_ASSETS.filter(function(t){return chk('pa_'+t.k);}).map(function(t){return t.label;});
+  var goals=PROFILE_GOALS.filter(function(t){return chk('pg_'+t.k);}).map(function(t){return t.label;});
+
+  var spend=housing+food+utils+transport+debtpay;
+  var surplus=income-spend-savings;
+  var perCapita=household>0?income/household:income;
+  var emergencyMonths=spend>0?emergency/spend:0;
+  var savingsRate=income>0?savings/income*100:0;
+
+  R.profile={income:income,household:household,region:region,concern:concern,
+    surplus:surplus,savings:savings,savingsRate:savingsRate,emergency:emergency,
+    emergencyMonths:emergencyMonths,debtpay:debtpay,toggles:toggles,assets:assets,goals:goals,housing:housing,spend:spend};
+
+  if(income<=0){
+    $('profileResult').innerHTML='<p class="muted-empty">Add at least your monthly income above, then generate your summary — everything here adapts to your real numbers.</p>';
+    return;
+  }
+  var greeting= region ? ('As-salāmu ʿalaykum. Here is an honest snapshot of where you stand'+(region?' in '+esc(region):'')+'.') :
+    'As-salāmu ʿalaykum. Here is an honest snapshot of where you stand right now.';
+  var html='<p style="font-size:1.02rem;">'+greeting+'</p>';
+
+  // headline stats
+  html+='<div class="dash-grid" style="margin:14px 0;">';
+  html+=statCard('Monthly income',money(income),'For a household of '+household,'ok');
+  html+=statCard('Monthly surplus',money(surplus),surplus>=0?'Available to direct with intent':'You are spending more than you earn',surplus>=0?'ok':'crit');
+  html+=statCard('Savings rate',Math.round(savingsRate)+'%',savingsRate>=10?'A healthy, steady habit':'Aim toward 10% as you stabilise', savingsRate>=10?'ok':(savingsRate>=5?'warn':'high'));
+  html+=statCard('Emergency cushion',emergencyMonths.toFixed(1)+' mo',emergencyMonths>=3?'A solid buffer, alhamdulillah':'Building toward 3 months', emergencyMonths>=3?'ok':(emergencyMonths>=1?'warn':'high'));
+  html+='</div>';
+
+  // narrative — warm, honest
+  var notes=[];
+  if(surplus<0) notes.push('Right now your outgoings exceed your income. This is not a moral failing — it is simply the first thing to address, and it is fixable. The Budget Planner will help you find the gap.');
+  else if(surplus>0) notes.push('You have <strong>'+money(surplus)+'</strong> each month that is not yet assigned a job. Giving every unit of it an intention — savings, giving, debt, or growth — is how barakah and discipline meet.');
+  if(emergencyMonths<3) notes.push('Before investing or taking on risk, your first wealth-building move is a small emergency fund. Even one month of expenses set aside changes how you sleep at night.');
+  if(toggles.length) notes.push('You noted interest-based commitments ('+esc(toggles.join(', '))+'). The Riba Risk Check will turn that into a calm, staged exit plan — no shame, just steps.');
+  if(goals.length) notes.push('Your stated goals — '+esc(goals.join(', '))+' — shape the order of what comes next. Your Action Plan will sequence them for you.');
+  if(assets.length) notes.push('You hold '+esc(assets.join(', '))+'. Remember the Zakat Estimator when your wealth has been held above nisab for a full year.');
+  html+='<div style="margin-top:6px;">'+notes.map(function(n){return '<p>'+n+'</p>';}).join('')+'</div>';
+
+  var concernMap={
+    'Escaping interest-based debt':['riba','Start with the Riba Risk Check, then the Debt Exit Planner.'],
+    'Living paycheck to paycheck':['budget','The Budget Planner is your first stop — it finds breathing room.'],
+    'Buying a home without riba':['home','Visit the Interest-Free Home pathway to map a realistic timeline.'],
+    'Building savings / emergency fund':['budget','The Budget Planner will help you carve out a steady savings line.'],
+    'Learning halal investing':['invest','The Investment Readiness quiz shows what to learn before you risk anything.'],
+    'Starting a side income':['business','The Halal Side-Income Builder will match a model to your capacity.'],
+    'Planning for retirement':['retire','The Retirement Outlook estimates your path without interest assumptions.'],
+    'Avoiding scams & fraud':['fraud','The Fraud Shield will sharpen your instincts before you ever commit funds.']
+  };
+  if(concern&&concernMap[concern]){
+    var c=concernMap[concern];
+    html+=callout('Because your biggest concern is "'+esc(concern)+'"',c[1]+' <button class="btn btn-link" style="padding:0;" onclick="go(\''+c[0]+'\')">Open it now →</button>','gold');
+  }
+  html+='<p class="muted" style="margin-top:10px;font-size:.85rem;">This summary is educational and reflects only the numbers you entered. It is not financial advice or a fatwa.</p>';
+  $('profileResult').innerHTML=html;
+  toast('Profile summary generated');
+}
+
+/* ============================================================
+   F. SECTION 2 — RIBA RISK CHECK
+   ============================================================ */
+function ribaBand(s){
+  if(s<=20)return{label:'Low exposure',tone:'ok'};
+  if(s<=40)return{label:'Mild exposure',tone:'warn'};
+  if(s<=60)return{label:'Moderate exposure',tone:'high'};
+  if(s<=80)return{label:'High exposure',tone:'crit'};
+  return{label:'Critical exposure',tone:'crit'};
+}
+function calculateRibaRisk(){
+  var sum=0, active=[];
+  RIBA_ITEMS.forEach(function(it){ if(chk('rb_'+it.k)){ sum+=it.pts; active.push(it); } });
+  var score=Math.min(100,sum);
+  var band=ribaBand(score);
+  R.riba={score:score,band:band.label,tone:band.tone,count:active.length};
+
+  $('ribaScoreNum').textContent=score;
+  $('ribaScoreBadge').innerHTML=badge(band.label,band.tone);
+  $('ribaNeedle').style.left=score+'%';
+
+  if(active.length===0){
+    $('ribaExplain').innerHTML='No interest-based items checked — alhamdulillah. Keep your distance from riba and revisit this whenever your situation changes.';
+    $('ribaPlan').innerHTML='';
+    return;
+  }
+  $('ribaExplain').innerHTML='Your exposure is <strong>'+band.label.toLowerCase()+'</strong> ('+score+'/100), based on '+active.length+' item'+(active.length>1?'s':'')+' you identified. Riba is not removed in a day — it is unwound deliberately. Here is a calm, staged plan.';
+
+  // staged plan
+  var stop=active.filter(function(i){return ['ccInt','payday','margin','highint','ccBal','bnpl'].indexOf(i.k)>=0;});
+  var unwind=active.filter(function(i){return ['car','personal','student','mortg'].indexOf(i.k)>=0;});
+  var reposition=active.filter(function(i){return ['savings','bonds','annuity'].indexOf(i.k)>=0;});
+
+  var plan='';
+  plan+=callout('First 30 days — stop the bleeding',
+    (stop.length?('Halt new interest where you can: '+stop.map(function(i){return i.label.replace(/^I /,'').toLowerCase();}).join('; ')+'. Stop using these accounts for new spending today, even before the balances are gone.'):'Freeze any new interest-bearing borrowing. Switch to cash or debit for daily spending so no new riba accumulates.'),'warn');
+  plan+=callout('Months 1–6 — build the buffer & target the costliest',
+    'Set aside a small emergency fund (even one month of expenses) so you are not forced back into borrowing, then attack the highest-cost riba first. Use the <button class="btn btn-link" style="padding:0;" onclick="go(\'debt\')">Debt Exit Planner →</button> to order this precisely.');
+  if(unwind.length) plan+=callout('Months 6–24 — unwind structured debt',
+    'For larger commitments ('+unwind.map(function(i){return i.label.replace(/^I have an? /,'').replace(/^I have a /,'').toLowerCase();}).join(', ')+'), explore halal refinancing, faster principal payoff, or — for housing — the <button class="btn btn-link" style="padding:0;" onclick="go(\'home\')">interest-free pathways →</button>. Sincere intention plus a plan is what matters.');
+  if(reposition.length) plan+=callout('Reposition interest-bearing holdings',
+    'You hold '+reposition.map(function(i){return i.label.replace(/^I (keep money in|hold) /,'').toLowerCase();}).join(', ')+'. Purify and migrate toward halal alternatives — Shariah equities, sukuk, gold, or cooperative structures. The <button class="btn btn-link" style="padding:0;" onclick="go(\'invest\')">Investment Readiness →</button> section explains each.','navy');
+  plan+=callout('Always — ask a qualified scholar',
+    'Your specific contracts deserve a real scholar\'s review. This tool gives direction and encouragement; it does not issue a fatwa. Bring your exact situation to someone qualified in your madhhab.','gold');
+  $('ribaPlan').innerHTML=plan;
+  toast('Riba risk calculated');
+}
+
+/* ============================================================
+   G. SECTION 3 — MONTHLY BUDGET
+   ============================================================ */
+function calculateBudget(){
+  var income=num('b_income');
+  var groups={need:0,debt:0,giving:0,savings:0};
+  BUDGET_CATS.forEach(function(c){ groups[c.group]+=num('bx_'+c.k); });
+  var spent=groups.need+groups.debt+groups.giving+groups.savings;
+  var surplus=income-spent;
+  var savingsRate=income>0?groups.savings/income*100:0;
+  var givingRate=income>0?groups.giving/income*100:0;
+  var dti=income>0?groups.debt/income*100:0;
+  var hti=income>0?num('bx_housing')/income*100:0;
+
+  // health score
+  var score=100;
+  if(income<=0)score=0;
+  else{
+    if(surplus<0)score-=Math.min(45,Math.round(Math.abs(surplus)/income*100*1.5));
+    if(savingsRate<10)score-=Math.min(18,Math.round((10-savingsRate)*1.8));
+    if(dti>20)score-=Math.min(22,Math.round((dti-20)*1.1));
+    if(hti>35)score-=Math.min(15,Math.round((hti-35)*1.0));
+    if(givingRate<2.5)score-=4;
+    score=clamp(Math.round(score),0,100);
+  }
+  var tone=toneGoodHigh(score);
+  R.budget={income:income,need:groups.need,debt:groups.debt,giving:groups.giving,savings:groups.savings,
+    surplus:surplus,savingsRate:savingsRate,givingRate:givingRate,dti:dti,hti:hti,score:score,tone:tone};
+
+  setRing('budgetFill','budgetScoreNum',score,tone);
+  if($('budgetBadgeWrap')) $('budgetBadgeWrap').innerHTML = income>0
+    ? badge(score>=70?'Healthy budget':score>=45?'Needs tuning':'Out of balance',tone)+'<p class="muted" style="font-size:.85rem;margin-top:8px;">Health blends your surplus, savings rate, debt load, and housing share.</p>'
+    : '<span class="badge info">Enter your income to begin</span>';
+
+  $('budgetStats').innerHTML=
+    statCard('Allocated',money(spent),'of '+money(income)+' income', income>0&&spent<=income?'ok':'high')+
+    statCard(surplus>=0?'Unassigned surplus':'Monthly deficit',money(Math.abs(surplus)),surplus>=0?'Give it a job':'Trim or earn to close it',surplus>=0?'ok':'crit')+
+    statCard('Savings rate',Math.round(savingsRate)+'%','Target ≥ 10%',savingsRate>=10?'ok':(savingsRate>=5?'warn':'high'))+
+    statCard('Debt-to-income',Math.round(dti)+'%','Keep < 20%',dti<20?'ok':(dti<35?'warn':'crit'))+
+    statCard('Housing share',Math.round(hti)+'%','Keep < 35%',hti<35?'ok':(hti<45?'warn':'crit'))+
+    statCard('Giving rate',givingRate.toFixed(1)+'%','Sadaqah & zakat',givingRate>=2.5?'ok':'warn');
+
+  if(income>0){
+    renderBarChart('budgetChart',[
+      {label:'Needs',value:groups.need,color:'var(--emerald-600)'},
+      {label:'Debt',value:groups.debt,color:'var(--high)'},
+      {label:'Giving',value:groups.giving,color:'var(--gold-500)'},
+      {label:'Savings',value:groups.savings,color:'var(--emerald-800)'},
+      {label:surplus>=0?'Surplus':'Deficit',value:Math.abs(surplus),color:surplus>=0?'var(--navy)':'var(--crit)'}
+    ]);
+  }
+
+  // guidance
+  var g=[];
+  if(income<=0) g.push('Enter your monthly income to unlock tailored guidance.');
+  else{
+    if(surplus<0) g.push('<strong>Close the gap first.</strong> You are allocating '+money(-surplus)+' more than you earn. Look at the largest categories above — usually housing, transport, or debt — and find that amount before anything else.');
+    if(surplus>0) g.push('<strong>Assign your surplus.</strong> Your '+money(surplus)+' surplus is unclaimed. A simple intention: split it between finishing your emergency fund, increasing sadaqah, and accelerating any riba-bearing debt.');
+    if(savingsRate<10) g.push('<strong>Nudge savings toward 10%.</strong> Even small automatic transfers on payday build the habit before the money is missed.');
+    if(dti>=20) g.push('<strong>Debt is heavy.</strong> At '+Math.round(dti)+'% of income, debt payments are crowding out your future. The Debt Exit Planner will sequence your payoff.');
+    if(hti>=35) g.push('<strong>Housing is stretched.</strong> At '+Math.round(hti)+'%, housing leaves little room. Longer-term, the interest-free home pathways may help.');
+    if(givingRate<2.5) g.push('<strong>Protect your giving.</strong> Sadaqah need not be large, but keeping it as a fixed line — not a leftover — is a barakah habit worth guarding.');
+    if(!g.length) g.push('<strong>MashaAllah — a balanced budget.</strong> Your needs, giving, savings, and debt are in healthy proportion. Maintain it, and channel surplus toward your next goal.');
+  }
+  $('budgetGuidance').style.display=income>0?'block':'none';
+  $('budgetGuidanceBody').innerHTML=g.map(function(x){return '<p>'+x+'</p>';}).join('');
+}
+function copyBudgetSummary(){
+  var b=R.budget;
+  if(!b||b.income<=0){toast('Enter your budget first');return;}
+  var lines=[
+    'MY MONTHLY BUDGET — Halal Wealth Literacy Navigator',
+    '---------------------------------------------',
+    'Income: '+money(b.income),
+    'Needs: '+money(b.need),
+    'Debt payments: '+money(b.debt),
+    'Giving / Sadaqah: '+money(b.giving),
+    'Savings: '+money(b.savings),
+    (b.surplus>=0?'Surplus: ':'Deficit: ')+money(Math.abs(b.surplus)),
+    '',
+    'Savings rate: '+Math.round(b.savingsRate)+'%  (target >=10%)',
+    'Debt-to-income: '+Math.round(b.dti)+'%  (keep <20%)',
+    'Housing share: '+Math.round(b.hti)+'%  (keep <35%)',
+    'Budget health score: '+b.score+'/100',
+    '',
+    'Educational only — not financial advice or a fatwa.',
+    'The Balanced Middle Path Academy, LLC'
+  ];
+  copyToClipboard(lines.join('\n'));
+}
+
+/* ============================================================
+   H. SECTION 4 — DEBT EXIT PLANNER
+   ============================================================ */
+function readDebts(){
+  var out=[];
+  for(var i=0;i<6;i++){
+    var bal=num('dt_bal_'+i);
+    if(bal>0){
+      out.push({
+        i:i,
+        name:val('dt_name_'+i).trim()||('Debt '+(i+1)),
+        bal:bal, pay:num('dt_pay_'+i), rate:num('dt_rate_'+i),
+        type:val('dt_type_'+i), burden:clamp(num('dt_burden_'+i)||3,1,5)
+      });
+    }
+  }
+  return out;
+}
+function calculateDebt(){
+  var debts=readDebts();
+  var extra=num('d_extra');
+  var wrap=$('debtResultWrap');
+  if(debts.length===0){ wrap.style.display='none'; return; }
+  wrap.style.display='block';
+
+  var totalBal=debts.reduce(function(a,d){return a+d.bal;},0);
+  var totalPay=debts.reduce(function(a,d){return a+d.pay;},0);
+
+  var snowball=debts.slice().sort(function(a,b){return a.bal-b.bal;});
+  var avalanche=debts.slice().sort(function(a,b){return (b.rate-a.rate)|| (a.bal-b.bal);});
+
+  function orderList(list,focusNote){
+    return '<ol class="payoff-list" style="margin:0;padding-left:20px;">'+list.map(function(d,idx){
+      var isFocus=idx===0;
+      var ribaTag=d.rate>0?' '+badge('riba '+d.rate+'%','high'):' '+badge('no interest','ok');
+      var focusTxt=isFocus?'<br><span class="muted" style="font-size:.82rem;">▶ Focus here'+(extra>0?': add your '+money(extra)+'/mo on top of the '+money(d.pay)+' payment':'')+'.</span>':'';
+      return '<li style="margin-bottom:9px;"><strong>'+esc(d.name)+'</strong> — '+money(d.bal)+ribaTag+focusTxt+'</li>';
+    }).join('')+'</ol>';
+  }
+  $('debtSnowball').innerHTML=orderList(snowball);
+  $('debtAvalanche').innerHTML=orderList(avalanche);
+
+  R.debt={count:debts.length,totalBal:totalBal,totalPay:totalPay,
+    firstSnowball:snowball[0].name,firstAvalanche:avalanche[0].name,hasRiba:debts.some(function(d){return d.rate>0;})};
+
+  // stop-the-cycle checklist
+  var stops=[
+    'Switch daily spending to cash or debit so no new interest accrues',
+    'Pause all Buy-Now-Pay-Later and new credit applications',
+    'Build a small starter emergency fund so a surprise doesn\'t mean new debt',
+    'Make at least the minimum on every debt to protect your record',
+    'Direct every spare unit to the one "focus" debt above until it is gone',
+    'Each time a debt is cleared, roll its payment onto the next (the snowball effect)'
+  ];
+  $('debtStopList').innerHTML='<ul class="check-list" style="margin:0;padding-left:18px;">'+stops.map(function(s){return '<li style="margin-bottom:6px;">'+s+'</li>';}).join('')+'</ul>';
+
+  // creditor negotiation script
+  var nm=snowball[0].name;
+  $('creditorScript').innerHTML=
+    '<h3 style="margin-top:0;">A calm script for calling a creditor</h3>'+
+    '<p class="muted" style="margin-top:-4px;">Use this when asking about lowering a rate, pausing fees, or arranging a realistic plan for <strong>'+esc(nm)+'</strong>.</p>'+
+    '<p style="font-style:italic;border-left:3px solid var(--gold-500);padding-left:12px;">'+
+    '"As-salāmu ʿalaykum / Hello, my name is ____. I am committed to fully repaying what I owe on my '+esc(nm)+' account, and I am restructuring my finances to do that responsibly. '+
+    'Could you tell me what options exist to reduce or pause the interest and fees while I clear the balance? '+
+    'I can commit to a fixed monthly amount of ____. Could we put that arrangement in writing?"'+
+    '</p>'+
+    '<p class="muted" style="font-size:.85rem;">Tip: stay polite and specific, ask for everything in writing, and never agree to a payment you cannot truly sustain.</p>';
+  toast('Debt exit plan built');
+}
+
+/* ============================================================
+   I. SECTION 5 — ZAKAT ESTIMATOR
+   ============================================================ */
+function calculateZakat(){
+  var assets=0, debtsDue=num('zk_debtsDue');
+  ZAKAT_CATS.forEach(function(c){ if(c.k!=='debtsDue') assets+=num('zk_'+c.k); });
+  var net=Math.max(0,assets-debtsDue);
+  var type=val('z_nisabType')||'silver';
+  var grams=type==='gold'?85:595;
+  var price=type==='gold'?num('z_goldPrice'):num('z_silverPrice');
+  var nisab=grams*price;
+  var meets=net>=nisab && nisab>0;
+  var zakat=meets?net*0.025:0;
+  R.zakat={assets:assets,net:net,nisab:nisab,meets:meets,zakat:zakat,type:type};
+
+  var html='<div class="dash-grid" style="margin-bottom:12px;">';
+  html+=statCard('Zakatable assets',money(assets),'Before deducting debts','ok');
+  html+=statCard('Net wealth',money(net),'After immediate debts', net>0?'ok':'warn');
+  html+=statCard('Nisab threshold',nisab>0?money(nisab):'—',(type==='gold'?'85g gold':'595g silver')+' basis','warn');
+  html+=statCard('Estimated zakat',meets?money(zakat):money(0),meets?'2.5% of net wealth':'Below nisab — none due', meets?'high':'ok');
+  html+='</div>';
+
+  if(nisab<=0){
+    html+=callout('Set a metal price','Enter the local price per gram for '+(type==='gold'?'gold':'silver')+' so the nisab threshold can be calculated.','gold');
+  }else if(meets){
+    html+=callout('Zakat appears due','Based on these figures, approximately <strong>'+money(zakat)+'</strong> would be due — <em>if</em> this wealth has been held above nisab for a full lunar year (hawl). Confirm the hawl and the exact ruling on each asset with a qualified scholar.','gold');
+  }else{
+    html+=callout('Below nisab','Your net zakatable wealth is currently below the '+(type==='gold'?'gold':'silver')+' nisab, so no zakat is calculated. Many scholars favour the silver nisab as it benefits the poor — choose the basis you follow.','navy');
+  }
+  html+='<p class="muted" style="font-size:.85rem;">Estimate only. Zakat rules on specific assets (stocks, crypto, receivables, gold jewellery) vary by scholar and madhhab. Verify before paying.</p>';
+  $('zakatResult').innerHTML=html;
+}
+function copyZakatReminder(){
+  var z=R.zakat; if(!z){calculateZakat();z=R.zakat;}
+  var lines=[
+    'MY ZAKAT ESTIMATE — Halal Wealth Literacy Navigator',
+    '---------------------------------------------',
+    'Zakatable assets: '+money(z.assets),
+    'Net wealth (after immediate debts): '+money(z.net),
+    'Nisab basis: '+(z.type==='gold'?'gold (85g)':'silver (595g)'),
+    'Nisab threshold: '+money(z.nisab),
+    z.meets?('Estimated zakat due (2.5%): '+money(z.zakat)):'Below nisab — no zakat calculated',
+    '',
+    'REMEMBER: zakat is due only if wealth stayed above nisab for a full lunar year (hawl).',
+    'Confirm the exact amount and timing with a qualified scholar.',
+    'Estimate only — not a fatwa.',
+    'The Balanced Middle Path Academy, LLC'
+  ];
+  copyToClipboard(lines.join('\n'));
+}
+
+/* ============================================================
+   J. SECTION 6 — INVESTMENT READINESS
+   ============================================================ */
+function calculateInvestmentReadiness(){
+  var total=INVEST_Q.length, got=0;
+  INVEST_Q.forEach(function(q,i){ if(chk('iv_'+i)) got++; });
+  var score=Math.round(got/total*100);
+  var label,tone,narr,next;
+  if(score<40){label='Beginner';tone='high';narr='You are at the very start — and that is exactly the right place to be honest about. Investing before you understand the basics is how good people lose money to riba, gharar, and scams.';
+    next=['Build a 3-month emergency fund before any investing','Learn the difference between investing and gambling (maysir)','Read one short guide on Shariah stock screening','Understand why bonds and conventional savings involve riba'];}
+  else if(score<=65){label='Developing';tone='warn';narr='You have real foundations. The gaps that remain are worth closing deliberately before you commit significant money.';
+    next=['Confirm your emergency fund is fully in place','Study halal ETFs and sukuk specifically','Define your personal risk tolerance honestly','Practice spotting hype and FOMO before acting'];}
+  else if(score<=85){label='Ready to learn by doing';tone='ok';narr='You understand most of the core concepts. You can begin with small, simple, screened positions while you keep learning — never more than you can afford to lose.';
+    next=['Start small with a reputable Shariah-screened fund','Keep an emergency fund untouched','Avoid leverage and margin entirely','Review holdings against a screening standard quarterly'];}
+  else{label='Well-grounded';tone='ok';narr='MashaAllah — you grasp the principles well. Stay humble: knowledge protects you, but markets still test patience. Keep purifying any incidental impermissible income.';
+    next=['Diversify across screened equities, sukuk, and real assets','Maintain written rules to resist emotional decisions','Mentor someone earlier on the path — knowledge is sadaqah jariyah','Continue annual zakat on investment holdings'];}
+
+  R.invest={score:score,label:label,tone:tone,got:got,total:total};
+  setRing('investFill','investScoreNum',score,tone);
+  $('investBadge').innerHTML=badge(label,tone)+' <span class="muted" style="font-size:.85rem;">'+got+'/'+total+' concepts</span>';
+  $('investNarrative').textContent=narr;
+  $('investNext').innerHTML=callout('Your next steps','<ul style="margin:6px 0 0;padding-left:18px;">'+next.map(function(n){return '<li style="margin-bottom:5px;">'+n+'</li>';}).join('')+'</ul>');
+  toast('Readiness scored');
+}
+
+/* ============================================================
+   K. SECTION 7 — INTEREST-FREE HOME
+   ============================================================ */
+function calculateHome(){
+  var price=num('h_price'), savings=num('h_savings'), monthly=num('h_monthly'),
+      rent=num('h_rent'), timeline=num('h_timeline')||1, members=Math.max(1,num('h_members'));
+  if(price<=0){ $('homeStats').innerHTML='<p class="muted-empty">Enter a target home price to see your pathway.</p>'; $('homeCompareWrap').style.display='none'; return; }
+
+  var gap=Math.max(0,price-savings);
+  var monthsToTarget=monthly>0?Math.ceil(gap/monthly):Infinity;
+  var rentDuringWait=isFinite(monthsToTarget)?rent*monthsToTarget:0;
+  var coopMonths=isFinite(monthsToTarget)?Math.ceil(monthsToTarget/members):Infinity;
+
+  // readiness score: savings progress (up to 60) + monthly capacity vs price (up to 40)
+  var savingsPart=clamp(savings/price*100,0,100)*0.6;
+  var capacityPart=price>0?clamp(monthly/(price*0.01),0,100)*0.4:0; // 1% of price/mo == full marks
+  var score=clamp(Math.round(savingsPart+capacityPart),0,100);
+  var tone=toneGoodHigh(score);
+  R.home={price:price,savings:savings,gap:gap,monthsToTarget:monthsToTarget,coopMonths:coopMonths,score:score,tone:tone,members:members};
+
+  setRing('homeFill','homeScoreNum',score,tone);
+  $('homeBadgeWrap').innerHTML=badge(score>=70?'Strong footing':score>=45?'Building toward it':'Early stage',tone)+
+    '<p class="muted" style="font-size:.85rem;margin-top:8px;">Readiness blends how much you\'ve saved with how much you can set aside each month.</p>';
+
+  $('homeStats').innerHTML='<div class="dash-grid">'+
+    statCard('Savings gap',money(gap),'Still needed toward purchase', gap>0?'warn':'ok')+
+    statCard('Time to target',isFinite(monthsToTarget)?(monthsToTarget+' mo'):'—',isFinite(monthsToTarget)?('~'+(monthsToTarget/12).toFixed(1)+' years at '+money(monthly)+'/mo'):'Set a monthly amount', isFinite(monthsToTarget)&&monthsToTarget<=120?'ok':'warn')+
+    statCard('Rent paid while waiting',isFinite(rentDuringWait)?money(rentDuringWait):'—','Money that does not build equity','high')+
+    statCard('Cooperative timeline',isFinite(coopMonths)?(coopMonths+' mo'):'—',members>1?('With '+members+' participants pooling'):'Add participants to model pooling', members>1?'ok':'warn')+
+    '</div>';
+
+  // 3-pathway comparison
+  $('homeCompareWrap').style.display='block';
+  var rows=[
+    {n:'Conventional mortgage',riba:'Yes — interest-based',time:'Immediate',note:'Fast, but involves riba. Most scholars consider this impermissible except in cases of genuine necessity (darura) — and that is a question for a scholar, not a calculator.',tone:'crit'},
+    {n:'Disciplined saving (cash purchase)',riba:'None',time:isFinite(monthsToTarget)?(monthsToTarget+' months'):'Set a monthly amount',note:'Buy outright with no debt. Slower, but completely free of riba and of monthly lender risk.',tone:'ok'},
+    {n:'Cooperative / pooled purchase',riba:'None',time:isFinite(coopMonths)?('~'+coopMonths+' months to your turn'):'Add participants',note:'Members pool funds so each buys far sooner than saving alone. Needs strong governance — see the Cooperative Builder.',tone:'ok'}
+  ];
+  $('homeCompare').innerHTML=rows.map(function(r){
+    return '<tr><td><strong>'+r.n+'</strong></td><td>'+badge(r.riba,r.tone==='crit'?'crit':'ok')+'</td><td>'+r.time+'</td><td class="muted" style="font-size:.86rem;">'+r.note+'</td></tr>';
+  }).join('');
+  toast('Home pathway calculated');
+}
+
+/* ============================================================
+   L. SECTION 8 — COOPERATIVE BUILDER
+   ============================================================ */
+function calculateCoop(){
+  var members=Math.max(2,num('c_members')||2), contrib=num('c_contrib'),
+      adminPct=num('c_admin'), emergPct=num('c_emergency'), order=val('c_order')||'scheduled';
+  var pool=members*contrib;
+  var admin=pool*adminPct/100, emerg=pool*emergPct/100;
+  var net=pool-admin-emerg;
+  R.coop={members:members,contrib:contrib,pool:pool,net:net,cycle:members,order:order};
+
+  $('coopSummary').innerHTML='<div class="dash-grid">'+
+    statCard('Monthly pool',money(pool),members+' × '+money(contrib),'ok')+
+    statCard('Net payout',money(net),'After '+adminPct+'% admin + '+emergPct+'% reserve','ok')+
+    statCard('Full cycle',members+' months','Everyone receives once','warn')+
+    statCard('Reserve built',money((admin+emerg)*members),'Over the full cycle','navy')+
+    '</div>';
+
+  var orderLabel={scheduled:'Scheduled rotation',need:'Need-based allocation',random:'Random monthly draw'}[order];
+  var recipients;
+  if(order==='scheduled') recipients=function(m){return 'Member '+(m)+' (fixed rotation)';};
+  else if(order==='need') recipients=function(m){return 'Allocated by greatest need';};
+  else recipients=function(m){return 'Drawn at random';};
+
+  var body='';
+  for(var m=1;m<=members;m++){
+    body+='<tr><td>'+m+'</td><td class="num">'+money(pool)+'</td><td class="num">'+money(admin)+'</td><td class="num">'+money(emerg)+'</td><td class="num"><strong>'+money(net)+'</strong></td><td>'+recipients(m)+'</td></tr>';
+  }
+  $('coopTable').querySelector('tbody').innerHTML=body;
+  toast('Cooperative modelled ('+orderLabel+')');
+}
+
+/* ============================================================
+   M. SECTION 9 — HALAL SIDE-INCOME BUILDER
+   ============================================================ */
+function calcRevenue(){
+  var p=num('rev_price'), u=num('rev_units');
+  var monthly=p*u, yearly=monthly*12;
+  $('revResult').innerHTML='<strong>'+money(monthly)+'</strong> / month &nbsp;·&nbsp; '+money(yearly)+' / year'+
+    '<div class="muted" style="font-size:.85rem;margin-top:4px;">'+u+' sales at '+money(p)+' each. Sustainable income is built on real value and repeat trust — not on hype.</div>';
+}
+function setRev(p,u){ if($('rev_price'))$('rev_price').value=p; if($('rev_units'))$('rev_units').value=u; calcRevenue(); }
+
+function calculateBusiness(){
+  var skill=val('bi_skill').trim(), hours=num('bi_hours'), budget=num('bi_budget'),
+      target=num('bi_target'), ethics=val('bi_ethics').trim();
+  var comfort=BIZ_COMFORT.filter(function(c){return chk('bc_'+c.k);}).map(function(c){return c.k;});
+
+  // score each model by comfort-tag overlap, then adjust by hours/budget
+  var ranked=BIZ_MODELS.map(function(m){
+    var overlap=m.tags.filter(function(t){return comfort.indexOf(t)>=0;}).length;
+    var s=overlap*3;
+    if(budget<100 && m.tags.indexOf('digital')>=0) s+=2;       // low budget favours digital
+    if(hours<6 && (m.n.indexOf('Coaching')>=0||m.n.indexOf('service')>=0)) s-=1;
+    if(hours>=10 && m.tags.indexOf('teach')>=0) s+=1;
+    return {m:m,s:s};
+  }).sort(function(a,b){return b.s-a.s;});
+
+  var pick=ranked[0].m, alt=ranked[1]?ranked[1].m:null;
+
+  if(!skill && comfort.length===0 && hours===0){
+    $('bizResult').innerHTML='<p class="muted-empty">Add your skill, weekly hours, and what you\'re comfortable doing — then we\'ll match a model.</p>';
+    return;
+  }
+
+  // revenue math toward target
+  var pricePoints=[7.99,29,67,149];
+  var planRows=pricePoints.map(function(pp){
+    var unitsNeeded=target>0?Math.ceil(target/pp):0;
+    return '<tr><td class="num">'+money(pp)+'</td><td class="num">'+(target>0?unitsNeeded:'—')+'</td><td class="muted" style="font-size:.85rem;">'+(unitsNeeded&&unitsNeeded<=4?'Very achievable':unitsNeeded&&unitsNeeded<=20?'Realistic with effort':unitsNeeded?'Ambitious — consider higher prices':'Set a target')+'</td></tr>';
+  }).join('');
+
+  var confidence = clamp(40 + ranked[0].s*6 + (hours>=8?15:hours>=4?8:0) + (skill?10:0), 10, 95);
+  var ctone=toneGoodHigh(confidence);
+  R.biz={model:pick.n,confidence:confidence,target:target,hours:hours};
+
+  var html='';
+  html+=callout('Recommended: '+pick.n,pick.d,'gold');
+  if(alt) html+='<p class="muted" style="font-size:.88rem;">A strong second option: <strong>'+alt.n+'</strong> — '+alt.d+'</p>';
+  html+='<div class="dash-grid" style="margin:12px 0;">'+
+    statCard('Fit confidence',confidence+'%','Based on your comfort & capacity',ctone)+
+    statCard('Weekly hours',hours||'—',hours>=8?'Enough to gain momentum':'Start small, stay consistent',hours>=8?'ok':'warn')+
+    statCard('Startup budget',budget?money(budget):'—',budget<100?'Lean — favour digital':'Room to invest in tools',budget>=0?'ok':'warn')+
+    '</div>';
+  if(target>0){
+    html+='<h4 style="margin-bottom:4px;">Reaching '+money(target)+'/month</h4>';
+    html+='<table class="tbl"><thead><tr><th class="num">Price point</th><th class="num">Sales / month needed</th><th>Reality check</th></tr></thead><tbody>'+planRows+'</tbody></table>';
+  }
+  if(ethics) html+=callout('Your boundaries noted','You set these limits: <em>'+esc(ethics)+'</em>. Keep them non-negotiable — barakah in income comes first from how it is earned.','navy');
+  html+=callout('Begin with sincerity','Make your intention (niyyah) to provide genuine benefit and halal value. A small, honest income blessed by Allah outweighs a large one that is doubtful.','');
+  $('bizResult').innerHTML=html;
+  toast('Model suggested: '+pick.n);
+}
+function generateIncomePlan(){
+  var pick=R.biz?R.biz.model:'a digital guide or service';
+  var target=R.biz&&R.biz.target?R.biz.target:0;
+  var box=$('incomePlanResult');
+  box.style.display='block';
+  var days=[
+    ['Day 1 — Decide & declare','Choose one offer ('+esc(pick)+'). Write a one-sentence promise: who you help and the result. Make your niyyah.'],
+    ['Day 2 — Map the value','List the exact problem you solve and 3 things your buyer gets. Keep it concrete and honest.'],
+    ['Day 3 — Build the minimum','Create the simplest version you can deliver this week — an outline, a template, a single service package. Done beats perfect.'],
+    ['Day 4 — Price it cleanly','Set one fair price'+(target>0?(' — to reach '+money(target)+'/mo you need a realistic number of sales'):'')+'. No riba, no hidden terms.'],
+    ['Day 5 — Tell people','Share it plainly with your existing network and one community. Ask for honest feedback, not just praise.'],
+    ['Day 6 — Make it easy to buy','Set up one simple payment and delivery path. Remove every unnecessary step.'],
+    ['Day 7 — Reflect & adjust','Review what happened. Thank Allah for any result. Note one thing to improve, then repeat the cycle next week.']
+  ];
+  box.innerHTML='<h3 style="margin-top:0;">Your 7-Day Halal Income Action Plan</h3>'+
+    '<p class="muted" style="margin-top:-4px;">Small, consistent steps — built on '+esc(pick)+'.</p>'+
+    days.map(function(d){return '<div style="margin-bottom:10px;"><strong>'+d[0]+'</strong><div class="muted" style="font-size:.9rem;">'+d[1]+'</div></div>';}).join('')+
+    callout('Remember','Provision (rizq) is from Allah; your job is sincere, excellent effort (itqan). Show up for seven days and trust the results to Him.','gold');
+  toast('7-day plan generated');
+}
+
+/* ============================================================
+   N. SECTION 10 — FRAUD SHIELD
+   ============================================================ */
+function fraudBandFn(s){
+  if(s===0)return{label:'No flags raised',tone:'ok'};
+  if(s<=25)return{label:'Low concern',tone:'ok'};
+  if(s<=50)return{label:'Caution warranted',tone:'warn'};
+  if(s<=75)return{label:'High risk',tone:'high'};
+  return{label:'Walk away',tone:'crit'};
+}
+function calculateFraudRisk(){
+  var total=FRAUD_FLAGS.length, hit=0, flagged=[];
+  FRAUD_FLAGS.forEach(function(f,i){ if(chk('fr_'+i)){hit++;flagged.push(f);} });
+  var score=Math.min(100,Math.round(hit/total*100));
+  var band=fraudBandFn(score);
+  R.fraud={score:score,band:band.label,tone:band.tone,hit:hit};
+
+  $('fraudScoreNum').textContent=score;
+  $('fraudBadge').innerHTML=badge(band.label,band.tone);
+  $('fraudNeedle').style.left=score+'%';
+
+  var msg;
+  if(hit===0) msg='No warning signs flagged — but absence of red flags is not proof of safety. Still complete the due-diligence questions below before committing any money.';
+  else if(score<=50) msg='You flagged <strong>'+hit+'</strong> warning sign'+(hit>1?'s':'')+'. Treat this as a yellow light: do not proceed until each concern is fully and verifiably resolved.';
+  else msg='You flagged <strong>'+hit+'</strong> serious warning signs. This has the shape of a scam. The strong default is to walk away — no halal, sound opportunity requires you to ignore this many red flags.';
+  $('fraudExplain').innerHTML=msg+(flagged.length?'<ul style="margin:8px 0 0;padding-left:18px;">'+flagged.map(function(f){return '<li style="margin-bottom:3px;">'+f+'</li>';}).join('')+'</ul>':'');
+  toast('Opportunity assessed');
+}
+
+/* ============================================================
+   O. SECTION 11 — RETIREMENT OUTLOOK (no return assumption)
+   ============================================================ */
+function calculateRetirement(){
+  var age=num('r_age'), retAge=num('r_retage'), savings=num('r_savings'),
+      monthly=num('r_monthly'), need=num('r_need'), years=Math.max(1,num('r_years')||20);
+  if(age<=0||retAge<=age){
+    $('retireStats').innerHTML='<p class="muted-empty">Enter your current age and a later retirement age to estimate your path.</p>';
+    setRing('retireFill','retireScoreNum',0,'warn');
+    $('retireBadgeWrap').innerHTML=badge('Enter numbers','info');
+    $('retireChecklist').innerHTML='';
+    return;
+  }
+  var yearsToRet=retAge-age, monthsToRet=yearsToRet*12;
+  var neededCorpus=need*12*years;                 // simple, no growth assumption
+  var projected=savings+monthly*monthsToRet;       // simple accumulation, no return
+  var gap=Math.max(0,neededCorpus-projected);
+  var monthlyTarget=monthsToRet>0?Math.ceil(neededCorpus/monthsToRet - savings/monthsToRet):0;
+  if(monthlyTarget<0)monthlyTarget=0;
+  var confidence=neededCorpus>0?clamp(Math.round(projected/neededCorpus*100),0,100):0;
+  var tone=toneGoodHigh(confidence);
+  R.retire={confidence:confidence,neededCorpus:neededCorpus,projected:projected,gap:gap,monthlyTarget:monthlyTarget,yearsToRet:yearsToRet,tone:tone};
+
+  setRing('retireFill','retireScoreNum',confidence,tone);
+  $('retireBadgeWrap').innerHTML=badge(confidence>=80?'On track':confidence>=50?'Closing the gap':'Needs attention',tone)+
+    '<p class="muted" style="font-size:.85rem;margin-top:8px;">A deliberately conservative estimate: it assumes <strong>no investment return</strong>, so any halal growth is a cushion on top.</p>';
+
+  $('retireStats').innerHTML='<div class="dash-grid">'+
+    statCard('Years to retirement',yearsToRet,'Time to prepare, inshaAllah','ok')+
+    statCard('Estimated need',money(neededCorpus),need>0?(money(need)+'/mo for '+years+' yrs'):'Set a monthly need','warn')+
+    statCard('Projected (no growth)',money(projected),'Savings + monthly contributions',confidence>=80?'ok':'warn')+
+    statCard('Gap to close',money(gap),gap>0?'Before any investment return':'Covered on a no-growth basis', gap>0?'high':'ok')+
+    statCard('Suggested monthly',money(monthlyTarget),'To reach the need on savings alone', monthly>=monthlyTarget?'ok':'warn')+
+    statCard('Your current monthly',money(monthly), monthly>=monthlyTarget?'Meets the conservative target':'Below the no-growth target', monthly>=monthlyTarget?'ok':'high')+
+    '</div>';
+
+  var chk_items=[
+    'Keep retirement savings in halal, screened vehicles — not interest-bearing accounts',
+    'Build and protect an emergency fund separately from retirement savings',
+    'Increase contributions whenever income rises, before lifestyle expands',
+    'Continue paying zakat on qualifying retirement assets each year',
+    'Remember that wealth is an amanah (trust) — plan, then rely on Allah for rizq',
+    'Revisit these numbers yearly and after any major life change'
+  ];
+  $('retireChecklist').innerHTML=chk_items.map(function(c){return '<li style="margin-bottom:6px;">'+c+'</li>';}).join('');
+  toast('Retirement path estimated');
+}
+
+/* ============================================================
+   P. DASHBOARD — composite Shariah Confidence Score
+   ============================================================ */
+function updateDashboard(){
+  // pull whatever has been calculated; recompute light signals from raw inputs too
+  var signals=[], weights=[];
+
+  // Riba (inverted: lower exposure = better)
+  if(R.riba){ signals.push(100-R.riba.score); weights.push(1.3); }
+  // Budget health
+  if(R.budget&&R.budget.income>0){ signals.push(R.budget.score); weights.push(1.2); }
+  // Investment readiness
+  if(R.invest){ signals.push(R.invest.score); weights.push(0.8); }
+  // Home readiness
+  if(R.home){ signals.push(R.home.score); weights.push(0.7); }
+  // Emergency fund factor (from profile)
+  var emFactor=null;
+  if(R.profile&&R.profile.spend>0){ emFactor=clamp(R.profile.emergencyMonths/3*100,0,100); signals.push(emFactor); weights.push(1.0); }
+  // Fraud awareness (inverted)
+  if(R.fraud){ signals.push(100-R.fraud.score); weights.push(0.5); }
+  // Retirement confidence
+  if(R.retire){ signals.push(R.retire.confidence); weights.push(0.6); }
+
+  var conf=0;
+  if(signals.length){
+    var ws=0,sw=0;
+    signals.forEach(function(s,i){ ws+=s*weights[i]; sw+=weights[i]; });
+    conf=Math.round(ws/sw);
+  }
+  var tone=toneGoodHigh(conf);
+  setRing('confFill','confNum',conf,tone);
+
+  // narrative + badge
+  var narr,bd;
+  if(signals.length===0){ narr='Complete the Financial Faith Profile, Riba Risk Check, and Budget Planner to build your score. Each step you finish increases the clarity of this snapshot.'; bd=badge('Awaiting your input','info'); }
+  else if(conf>=75){ narr='MashaAllah — your finances show strong alignment with your values. Maintain these habits, keep giving, and help others walk the same path.'; bd=badge('Strong alignment',tone); }
+  else if(conf>=50){ narr='You are on a solid path with clear next steps. Focus on the lowest cards below — small, steady corrections compound into real change.'; bd=badge('Building steadily',tone); }
+  else if(conf>=25){ narr='There is meaningful work ahead, and that is completely fine. You have already taken the hardest step: looking honestly. Follow the next action below.'; bd=badge('Early progress',tone); }
+  else{ narr='You are at the beginning, and honesty about that is itself a victory. Do not be discouraged — pick the single next step below and take it this week.'; bd=badge('Just starting',tone); }
+  $('confNarrative').innerHTML=narr;
+  $('confBadge').innerHTML=bd;
+
+  // stat grid (10 cards)
+  var g=[];
+  g.push(statCard('Shariah Confidence',signals.length?conf+'/100':'—','Composite of all signals',signals.length?tone:'warn'));
+  g.push(statCard('Riba Exposure',R.riba?R.riba.score+'/100':'—',R.riba?R.riba.band:'Run the Riba Check',R.riba?toneBadHigh(R.riba.score):'warn'));
+  g.push(statCard('Budget Stability',R.budget&&R.budget.income>0?R.budget.score+'/100':'—',R.budget&&R.budget.income>0?(R.budget.surplus>=0?'Surplus '+money(R.budget.surplus):'Deficit '+money(-R.budget.surplus)):'Plan your budget',R.budget&&R.budget.income>0?R.budget.tone:'warn'));
+  g.push(statCard('Emergency Fund',emFactor!=null?Math.round(emFactor)+'%':'—',R.profile?R.profile.emergencyMonths.toFixed(1)+' months saved':'Add it in your Profile',emFactor!=null?(emFactor>=100?'ok':emFactor>=33?'warn':'high'):'warn'));
+  g.push(statCard('Debt Pressure',R.budget&&R.budget.income>0?Math.round(R.budget.dti)+'%':'—','Debt-to-income',R.budget&&R.budget.income>0?(R.budget.dti<20?'ok':R.budget.dti<35?'warn':'crit'):'warn'));
+  g.push(statCard('Zakat Awareness',R.zakat?(R.zakat.meets?'Due':'Below nisab'):'—',R.zakat?money(R.zakat.zakat):'Run the estimator',R.zakat?(R.zakat.meets?'high':'ok'):'warn'));
+  g.push(statCard('Investment Readiness',R.invest?R.invest.score+'/100':'—',R.invest?R.invest.label:'Take the quiz',R.invest?R.invest.tone:'warn'));
+  g.push(statCard('Homeownership',R.home?R.home.score+'/100':'—',R.home?(isFinite(R.home.monthsToTarget)?R.home.monthsToTarget+' mo to target':'Set monthly amount'):'Map your pathway',R.home?R.home.tone:'warn'));
+  g.push(statCard('Cooperative Potential',R.coop?money(R.coop.net):'—',R.coop?('Payout · '+R.coop.cycle+'-mo cycle'):'Model a co-op','ok'));
+  var surplus=R.budget?R.budget.surplus:(R.profile?R.profile.surplus:null);
+  g.push(statCard(surplus!=null&&surplus<0?'Monthly Deficit':'Monthly Surplus',surplus!=null?money(Math.abs(surplus)):'—',surplus!=null?(surplus>=0?'Direct it with intent':'Close it first'):'Add income & expenses',surplus!=null?(surplus>=0?'ok':'crit'):'warn'));
+  $('dashGrid').innerHTML=g.join('');
+
+  // budget chart on dashboard
+  if(R.budget&&R.budget.income>0){
+    renderBarChart('dashBudgetChart',[
+      {label:'Needs',value:R.budget.need,color:'var(--emerald-600)'},
+      {label:'Debt',value:R.budget.debt,color:'var(--high)'},
+      {label:'Giving',value:R.budget.giving,color:'var(--gold-500)'},
+      {label:'Savings',value:R.budget.savings,color:'var(--emerald-800)'},
+      {label:R.budget.surplus>=0?'Surplus':'Deficit',value:Math.abs(R.budget.surplus),color:R.budget.surplus>=0?'var(--navy)':'var(--crit)'}
+    ]);
+  }
+
+  // progress bars
+  setBar('barEmergency', emFactor!=null?emFactor:0, emFactor!=null&&emFactor>=100?'ok':'warn');
+  var debtFocus = R.budget&&R.budget.income>0 ? clamp(100-R.budget.dti*2.5,0,100) : 0;
+  setBar('barDebt', debtFocus, debtFocus>=70?'ok':debtFocus>=40?'warn':'high');
+  setBar('barSavings', R.budget&&R.budget.income>0?clamp(R.budget.savingsRate*5,0,100):0, R.budget&&R.budget.savingsRate>=10?'ok':'warn');
+  setBar('barHome', R.home?R.home.score:0, R.home?R.home.tone:'warn');
+
+  // next best step
+  var step=nextBestStep();
+  $('dashNextStep').innerHTML='<div class="callout gold" style="margin:0;"><span class="ttl">Your single next step</span>'+step.text+
+    ' <button class="btn btn-link" style="padding:0;" onclick="go(\''+step.id+'\')">Go there →</button></div>';
+}
+function nextBestStep(){
+  if(!R.profile||!(R.profile&&R.profile.income>0)) return {id:'profile',text:'Start by completing your <strong>Financial Faith Profile</strong> so every other tool can speak to your real situation.'};
+  if(R.profile&&R.profile.surplus<0) return {id:'budget',text:'You are spending more than you earn. Open the <strong>Budget Planner</strong> and find the gap — this comes before everything else.'};
+  if(R.riba&&R.riba.score>40) return {id:'debt',text:'Your riba exposure is significant. Build your <strong>Debt Exit Plan</strong> to start unwinding the costliest interest first.'};
+  if(R.profile&&R.profile.emergencyMonths<3) return {id:'budget',text:'Before investing, build a small emergency fund. Use the <strong>Budget Planner</strong> to carve out a steady savings line toward 3 months of expenses.'};
+  if(!R.riba) return {id:'riba',text:'Run the <strong>Riba Risk Check</strong> so you know exactly where interest may be touching your finances.'};
+  if(R.invest&&R.invest.score<66) return {id:'invest',text:'Strengthen your <strong>Investment Readiness</strong> before committing money — knowledge protects your wealth.'};
+  return {id:'action',text:'You have strong foundations. Open your <strong>Action Plan</strong> to sequence your next goals with intention.'};
+}
+
+/* ============================================================
+   Q. ACTION PLAN
+   ============================================================ */
+function generateActionPlan(){
+  var blocks=[];
+  var p=R.profile;
+
+  blocks.push('<p style="font-size:1.02rem;">This plan is built from what you have entered so far. It is honest, ordered, and meant to be acted on — not admired. Bismillah.</p>');
+
+  // priority framing
+  if(p&&p.emergencyMonths<3){
+    blocks.push(callout('Your first priority is not investing','Your first priority is a small emergency fund and a budget that balances. Wealth built on an unstable base does not last. Aim for one month of expenses saved, then three.','gold'));
+  }
+
+  // TODAY
+  var today=[];
+  today.push('Make your niyyah: to manage this amanah (trust) in a way pleasing to Allah.');
+  if(R.riba&&R.riba.count>0) today.push('Stop using interest-bearing accounts for any new spending — switch to cash or debit today.');
+  today.push('Write down your single biggest money worry in one sentence; clarity reduces fear.');
+  blocks.push(planBlock('Today',today));
+
+  // THIS WEEK
+  var week=[];
+  if(!p||p.income<=0) week.push('Complete your Financial Faith Profile with real numbers.');
+  week.push('Fill in the Budget Planner fully and find at least one expense to trim.');
+  if(R.riba&&R.riba.score>40) week.push('Build your Debt Exit Plan and identify the one "focus" debt to attack first.');
+  week.push('Open a separate savings space and move a first small amount into it.');
+  blocks.push(planBlock('This week',week));
+
+  // 30 DAYS
+  var m1=[];
+  m1.push('Reach one month of expenses in your emergency fund.');
+  if(R.riba&&R.riba.score>20) m1.push('Halt all new riba and make a written plan for the costliest interest debt.');
+  m1.push('Set a fixed sadaqah line in your budget — give consistently, however small.');
+  if(R.zakat&&R.zakat.meets) m1.push('Diarise your zakat: confirm your hawl date and the amount with a scholar.');
+  blocks.push(planBlock('Next 30 days',m1));
+
+  // 90 DAYS
+  var m3=[];
+  m3.push('Grow your emergency fund toward three months of expenses.');
+  if(R.invest&&R.invest.score<66) m3.push('Complete your halal-investing learning gaps before risking any money.');
+  if(p&&p.goals&&p.goals.indexOf('Want to start a side business')>=0) m3.push('Launch the 7-day income plan from the Side-Income Builder.');
+  m3.push('Review your budget again — adjust as your situation changes.');
+  blocks.push(planBlock('Next 90 days',m3));
+
+  // ONE YEAR
+  var y1=[];
+  y1.push('Be free of the most harmful (high-interest) debt, inshaAllah.');
+  y1.push('Have a fully funded emergency cushion and a steady savings habit.');
+  if(p&&p.goals&&p.goals.indexOf('Seeking homeownership')>=0) y1.push('Have a concrete, riba-free home pathway chosen (saving or cooperative).');
+  y1.push('Begin or continue halal investing only on a stable foundation.');
+  blocks.push(planBlock('Within one year',y1));
+
+  // knowledge + scholar
+  blocks.push(callout('Two habits to carry throughout','<strong>Seek knowledge</strong> — read or listen to sound Islamic-finance teaching regularly; and <strong>consult a qualified scholar</strong> for your specific contracts. This tool gives direction and encouragement, never a fatwa.','navy'));
+
+  R.action={generated:true};
+  $('actionPlanBody').innerHTML=blocks.join('');
+}
+function planBlock(title,items){
+  return '<div style="margin:12px 0;"><h3 style="margin:0 0 6px;"><span class="ic">▸</span> '+title+'</h3>'+
+    '<ul class="check-list" style="margin:0;padding-left:18px;">'+items.map(function(i){return '<li style="margin-bottom:5px;">'+i+'</li>';}).join('')+'</ul></div>';
+}
+
+/* ============================================================
+   R. EXPORT — full report
+   ============================================================ */
+function buildReport(){
+  var L=[];
+  L.push('<h3 style="margin-top:0;">Your Halal Wealth Literacy Report</h3>');
+  L.push('<p class="muted" style="margin-top:-4px;">Generated '+new Date().toLocaleDateString()+' · A snapshot of what you have entered.</p>');
+
+  function row(k,v){ return '<tr><td><strong>'+k+'</strong></td><td>'+v+'</td></tr>'; }
+  var rows='';
+  if(R.profile&&R.profile.income>0){
+    rows+=row('Monthly income',money(R.profile.income));
+    rows+=row('Monthly surplus',money(R.profile.surplus));
+    rows+=row('Emergency cushion',R.profile.emergencyMonths.toFixed(1)+' months');
+  }
+  if(R.riba) rows+=row('Riba exposure',R.riba.score+'/100 — '+R.riba.band);
+  if(R.budget&&R.budget.income>0){
+    rows+=row('Budget health',R.budget.score+'/100');
+    rows+=row('Savings rate',Math.round(R.budget.savingsRate)+'%');
+    rows+=row('Debt-to-income',Math.round(R.budget.dti)+'%');
+  }
+  if(R.debt) rows+=row('Debts tracked',R.debt.count+' · total '+money(R.debt.totalBal));
+  if(R.zakat) rows+=row('Zakat estimate',R.zakat.meets?money(R.zakat.zakat)+' (verify hawl)':'Below nisab');
+  if(R.invest) rows+=row('Investment readiness',R.invest.score+'/100 — '+R.invest.label);
+  if(R.home) rows+=row('Homeownership readiness',R.home.score+'/100');
+  if(R.coop) rows+=row('Cooperative net payout',money(R.coop.net)+' over '+R.coop.cycle+' months');
+  if(R.biz) rows+=row('Suggested income model',R.biz.model+' ('+R.biz.confidence+'% fit)');
+  if(R.fraud) rows+=row('Last fraud assessment',R.fraud.score+'/100 — '+R.fraud.band);
+  if(R.retire) rows+=row('Retirement confidence',R.retire.confidence+'/100 (no-growth basis)');
+
+  if(!rows){ L.push('<p class="muted-empty">Once you use the tools, your personalised report will compile here. Try starting with the Financial Faith Profile.</p>'); }
+  else { L.push('<table class="tbl">'+rows+'</table>'); }
+
+  L.push(callout('A closing reminder','Wealth is a trust from Allah. Earn it cleanly, spend it wisely, give from it generously, and never let numbers eclipse your deen. May Allah place barakah in your provision. Āmīn.','gold'));
+  L.push('<p class="muted" style="font-size:.82rem;margin-top:10px;">Educational only — not financial, legal, or tax advice, and not a fatwa. Verify all rulings with a qualified scholar and all figures with a licensed professional.</p>');
+  $('reportBody').innerHTML=L.join('');
+}
+function copyReport(){ copyText('reportBody','Report copied'); }
+function printReport(){ window.print(); }
+
+/* ============================================================
+   S. PERSISTENCE (localStorage)
+   ============================================================ */
+var STORE_KEY='hwln_v1';
+function collectFields(){
+  var data={};
+  document.querySelectorAll('#main input,#main select,#main textarea').forEach(function(el){
+    if(!el.id)return;
+    if(el.type==='checkbox') data[el.id]={c:el.checked};
+    else data[el.id]={v:el.value};
+  });
+  return data;
+}
+function saveData(showToast){
+  try{
+    var payload={fields:collectFields(),currency:CUR,ts:Date.now()};
+    localStorage.setItem(STORE_KEY,JSON.stringify(payload));
+    stampSaved(payload.ts);
+    if(showToast!==false)toast('Saved on this device');
+  }catch(e){ if(showToast!==false)toast('Could not save (storage blocked)'); }
+}
+function loadData(showToast){
+  try{
+    var raw=localStorage.getItem(STORE_KEY);
+    if(!raw){ if(showToast===true)toast('Nothing saved yet'); return; }
+    var payload=JSON.parse(raw);
+    if(payload.currency){ CUR=payload.currency; var cs=$('curSel'); if(cs)cs.value=CUR; }
+    var f=payload.fields||{};
+    Object.keys(f).forEach(function(id){
+      var el=$(id); if(!el)return;
+      if('c' in f[id]) el.checked=f[id].c;
+      else if('v' in f[id]) el.value=f[id].v;
+    });
+    recalcAll();
+    stampSaved(payload.ts);
+    if(showToast===true)toast('Restored your saved entries');
+  }catch(e){ if(showToast===true)toast('Could not load saved data'); }
+}
+function stampSaved(ts){
+  var el=$('lastSaved'); if(!el)return;
+  el.textContent = ts ? ('Last saved: '+new Date(ts).toLocaleString()+' — on this device only.') : 'Your entries are saved on this device only.';
+}
+function clearSaved(){
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  stampSaved(null);
+  toast('Saved data cleared from this device');
+}
+function resetData(){
+  if(!confirm('Reset all entries on this page? This clears the forms (your saved copy stays until you also clear it).'))return;
+  document.querySelectorAll('#main input,#main select,#main textarea').forEach(function(el){
+    if(el.type==='checkbox') el.checked=false;
+    else if(el.tagName==='SELECT') el.selectedIndex=0;
+    else el.value='';
+  });
+  // restore a few sensible defaults
+  if($('z_goldPrice'))$('z_goldPrice').value='75';
+  if($('z_silverPrice'))$('z_silverPrice').value='0.95';
+  if($('h_members'))$('h_members').value='1';
+  if($('c_members'))$('c_members').value='10';
+  if($('c_contrib'))$('c_contrib').value='200';
+  if($('c_admin'))$('c_admin').value='2';
+  if($('c_emergency'))$('c_emergency').value='3';
+  if($('r_years'))$('r_years').value='20';
+  if($('rev_price'))$('rev_price').value='7.99';
+  if($('rev_units'))$('rev_units').value='125';
+  recalcAll();
+  toast('Forms reset');
+}
+function recalcAll(){
+  try{calculateBudget();}catch(e){}
+  try{calculateRibaRisk();}catch(e){}
+  try{calculateDebt();}catch(e){}
+  try{calculateZakat();}catch(e){}
+  try{calculateInvestmentReadiness();}catch(e){}
+  try{calculateHome();}catch(e){}
+  try{calculateCoop();}catch(e){}
+  try{calcRevenue();}catch(e){}
+  try{calculateBusiness();}catch(e){}
+  try{calculateFraudRisk();}catch(e){}
+  try{calculateRetirement();}catch(e){}
+  try{generateProfile();}catch(e){}
+  try{updateDashboard();}catch(e){}
+}
+
+/* ============================================================
+   T. BOOT
+   ============================================================ */
+document.addEventListener('DOMContentLoaded',function(){
+  buildNav();
+  buildForms();
+  wireTooltips();
+  loadData(false);
+  // initial light renders so charts/labels aren't empty
+  try{calcRevenue();}catch(e){}
+  try{calculateCoop();}catch(e){}
+  go('dashboard');
+});
+</script>
+</body>
+</html>
